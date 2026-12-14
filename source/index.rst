@@ -28,6 +28,10 @@ your Python Anywhere installations. The Wizard is currently a simple Proof of co
    :caption: Contents:
 
    GettingStarted.rst
+   ApplicationSettings.rst
    Scripting.rst
+   PythonScripts.rst
+   AuditTrail.rst
+   Plugins.rst
 
 
