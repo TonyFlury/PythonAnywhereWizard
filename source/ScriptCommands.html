@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Stop a script and use other commands</title>
+<style>
+body{font:17px/1.55 system-ui;color:#192f41;margin:2rem auto;max-width:64rem;padding:0 1rem}
+a,h2{color:#096b66}nav{display:grid;gap:.5rem}article{margin:3rem 0;border-top:2px solid #096b66}
+img{max-width:100%;height:auto}figure{margin:1rem 0}figcaption{font-style:italic}
+pre{overflow:auto;padding:1rem;background:#f2f5f8}td,th{border:1px solid #cbd6de;padding:.5rem}
+table{border-collapse:collapse;display:block;overflow:auto}code{overflow-wrap:anywhere}
+</style><body>
+<a href="WizardHelp.html">Full help</a> · <a href="#topics">Script topics</a><article><section id="ScriptCommands-stop-a-script-and-use-other-commands">
+<h2>Stop a script and use other commands</h2>
+<section id="ScriptCommands-stop-a-script">
+<h3>Stop a script</h3>
+<p>Use <span class="docutils literal">abort()</span> to stop the entire run. Use <span class="docutils literal">abort(message)</span> to give a
+reason. The Wizard shows the reason and records it in the audit trail.
+It marks the active script and each calling script as <span class="docutils literal">aborted</span>.</p>
+<pre class="code python literal-block"><code>shell = Console(&quot;bash&quot;)
+result = shell.run(&quot;python manage.py check&quot;, check=False)
+
+# Keep the current app active if the Django check fails.
+if result.error_status:
+    abort(&quot;The Django check failed. Review the command output.&quot;)
+reload()</code></pre>
+<p>After an abort, the Wizard skips all remaining steps. This includes
+<span class="docutils literal">except WizardError</span> and <span class="docutils literal">finally</span> blocks in the script and its callers.
+An abort does not undo completed commands or file transfers.</p>
+</section>
+<section id="ScriptCommands-check-a-condition-before-the-first-command">
+<h3>Check a condition before the first command</h3>
+<p>Use <span class="docutils literal">require()</span> to stop a script before its first operation. For example,
+this script can reload only the app named <span class="docutils literal">Portal</span>.</p>
+<pre class="code python literal-block"><code>require(app == &quot;Portal&quot;, &quot;Select Portal before you reload.&quot;)
+reload()</code></pre>
+<dl class="simple">
+<dt><span class="docutils literal">require(condition, message)</span></dt>
+<dd><p>Check a Boolean condition. If it is false, stop this invocation before
+its first command and report the message. Use a string for the message.
+Put entry checks at the start of the script, after any necessary inputs.
+Only inputs, local calculations and other entry checks can precede them.
+Check the same rules for each subscript. A failed entry check cannot
+be caught inside the rejected script.</p>
+</dd>
+</dl>
+<p>To stop after a command failure, keep the default <span class="docutils literal">check=True</span>.
+If you handle the failure, use <span class="docutils literal">raise</span>
+in the handler to report it again. An unhandled failure stops the run.</p>
+<pre class="code python literal-block"><code>shell = Console(&quot;bash&quot;)
+try:
+    shell.run(&quot;python manage.py check&quot;)
+
+# Stop before the reload if the Django check fails.
+except WizardError as error:
+    log(f&quot;Check failed for {app}. {error}&quot;)
+    raise
+reload()</code></pre>
+</section>
+<section id="ScriptCommands-write-a-message-upload-a-file-or-reload-the-app">
+<h3>Write a message, upload a file or reload the app</h3>
+<dl class="simple">
+<dt><span class="docutils literal">log(message)</span></dt>
+<dd><p>Write a string to the audit trail. Return <span class="docutils literal">None</span>. Do not send the
+message to a console.</p>
+</dd>
+<dt><span class="docutils literal">upload(local_path, remote_path)</span></dt>
+<dd><p>Resolve a relative local path from the calling script's directory.
+Upload the file to the absolute remote path. An existing file at
+that path will be replaced. Return <span class="docutils literal">None</span> on success.</p>
+</dd>
+<dt><span class="docutils literal">reload()</span></dt>
+<dd><p>Reload the confirmed web app and wait for the API response. Return
+<span class="docutils literal">None</span> on success.</p>
+</dd>
+</dl>
+<p>For example, put <span class="docutils literal">banner.txt</span> beside the script. Change the destination
+to the correct path for your account. Check the path before you run
+the script. The upload can replace a file.</p>
+<pre class="code python literal-block"><code>upload(&quot;banner.txt&quot;, &quot;/home/example/portal/banner.txt&quot;)
+log(f&quot;Uploaded the banner for {app}&quot;)
+reload()</code></pre>
+</section>
+<section id="ScriptCommands-download-a-file">
+<h3>Download a file</h3>
+<p>Use <span class="docutils literal">download(remote_path, local_path)</span> to copy a file from the server.
+Give the absolute server path first. A relative local path starts in
+the folder of the script that calls <span class="docutils literal">download()</span>. The local folder
+must exist.</p>
+<pre class="code python literal-block"><code>download(&quot;/home/example/portal/banner.txt&quot;, &quot;backup.txt&quot;)</code></pre>
+<p>By default, the download fails if the local file exists. To replace
+the file after a complete download, use <span class="docutils literal">overwrite=True</span>.</p>
+<pre class="code python literal-block"><code>download(&quot;/home/example/portal/banner.txt&quot;, &quot;backup.txt&quot;, overwrite=True)</code></pre>
+<p>If the transfer fails, the previous local file stays unchanged.
+The server file stays unchanged. The function returns <span class="docutils literal">None</span> on success.
+Use <span class="docutils literal">except WizardError</span> to handle a failed download. The audit trail
+records both paths and the result. It does not store the file contents.</p>
+</section>
+<section id="ScriptCommands-handle-errors">
+<h3>Handle errors</h3>
+<p>By default, a known command, API or subscript failure raises <span class="docutils literal">WizardError</span>.
+A handler can recover or report the failure again. An unhandled failure
+stops the script. Run <span class="docutils literal">finally</span> after normal completion or a known
+failure. Cancellation and unknown results stop all subsequent script
+actions, including cleanup commands.</p>
+</section>
+</section>
+</article><nav><a href="ScriptInputs.html">Previous — Ask for input</a><a href="ScriptReference.html">Next — Script syntax reference</a></nav><h2 id="topics">Script topics</h2><nav aria-label="Script topics"><a href="PythonScripts.html">Open a console and send commands</a><a href="ScriptResults.html">Use command output</a><a href="ScriptGlobals.html">Use global values</a><a href="ScriptControl.html">Use conditions and loops</a><a href="ScriptCalls.html">Call a subscript</a><a href="ScriptInputs.html">Ask for input</a><a href="ScriptCommands.html">Stop a script and use other commands</a><a href="ScriptReference.html">Script syntax reference</a></nav></body></html>

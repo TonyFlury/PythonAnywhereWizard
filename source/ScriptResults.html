@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Use command output</title>
+<style>
+body{font:17px/1.55 system-ui;color:#192f41;margin:2rem auto;max-width:64rem;padding:0 1rem}
+a,h2{color:#096b66}nav{display:grid;gap:.5rem}article{margin:3rem 0;border-top:2px solid #096b66}
+img{max-width:100%;height:auto}figure{margin:1rem 0}figcaption{font-style:italic}
+pre{overflow:auto;padding:1rem;background:#f2f5f8}td,th{border:1px solid #cbd6de;padding:.5rem}
+table{border-collapse:collapse;display:block;overflow:auto}code{overflow-wrap:anywhere}
+</style><body>
+<a href="WizardHelp.html">Full help</a> · <a href="#topics">Script topics</a><article><section id="ScriptResults-use-command-output">
+<h2>Use command output</h2>
+<p>Assign the result of <span class="docutils literal">run()</span> to a variable. Use the variable as text.
+This example writes the working directory to the audit trail.</p>
+<pre class="code python literal-block"><code>shell = Console(&quot;bash&quot;)
+directory = shell.run(&quot;pwd&quot;)
+log(f&quot;Working directory {directory}&quot;)</code></pre>
+<p>The Wizard records commands and output even if the console window is
+closed. You do not need to assign a result to keep the recording.</p>
+<section id="ScriptResults-use-the-last-result">
+<h3>Use the last result</h3>
+<p>Use <span class="docutils literal">capture()</span> after a command to get its result. It returns the last
+command result in this script, even if the script uses several consoles.
+It does not send the command again or change the display.</p>
+<pre class="code python literal-block"><code>shell = Console(&quot;bash&quot;)
+shell.run(&quot;pwd&quot;)
+directory = capture()
+version = shell.run(&quot;python --version&quot;)
+log(f&quot;{directory} uses {version}&quot;)</code></pre>
+</section>
+<section id="ScriptResults-read-lines-and-extract-text">
+<h3>Read lines and extract text</h3>
+<p>The Wizard removes the command echo and prompt from the response.
+It converts line endings to newline characters and removes whitespace
+from the start and end of the complete response. It keeps indentation
+and blank lines inside the response. These changes apply only to the
+script result. They do not change the recording or the audit record.</p>
+<ul class="simple">
+<li><p>Use <span class="docutils literal">log(result)</span>, a formatted string or a comparison with a string
+to use the complete text. A result with no text is false in a condition.
+A successful command can have no output.</p></li>
+<li><p>Use <span class="docutils literal">for line in result:</span> to read one line at a time without the
+line ending. An empty response gives zero iterations. A single line
+gives one iteration.</p></li>
+<li><p>Use <span class="docutils literal">result[0]</span> for the first line and <span class="docutils literal">len(result)</span> for the number
+of lines. Check for an empty result before reading the first line.</p></li>
+</ul>
+<p>For example, this command prints two lines. The first line is
+<span class="docutils literal">version=3</span>. The script extracts <span class="docutils literal">3</span> and uses it in a second command.</p>
+<pre class="code python literal-block"><code>shell = Console(&quot;bash&quot;)
+result = shell.run(&quot;printf 'version=3\\nready\\n'&quot;)
+version = extract(&quot;version=([0-9]+)&quot;, result[0])
+shell.run(f&quot;echo Version {version}&quot;)</code></pre>
+<dl class="simple">
+<dt><span class="docutils literal">extract(pattern, text)</span></dt>
+<dd><p>Return the first capture group of the first Python regular expression
+match in the text. Require one group. Raise <span class="docutils literal">WizardError</span> if the
+pattern is invalid or no value matches.</p>
+</dd>
+</dl>
+</section>
+<section id="ScriptResults-check-the-status">
+<h3>Check the status</h3>
+<p>A command can succeed without output. By default, a nonzero code raises
+<span class="docutils literal">WizardError</span>. Use <span class="docutils literal">check=False</span> to read the result of a failed command.</p>
+<pre class="code python literal-block"><code>shell = Console(&quot;bash&quot;)
+result = shell.run(&quot;test -f ready.txt&quot;, check=False)
+log(f&quot;File check returned {result.return_code}&quot;)</code></pre>
+<dl class="simple">
+<dt><span class="docutils literal">result.return_code</span></dt>
+<dd><p>Use the integer exit code from the console when available. Otherwise,
+the Wizard generates a code from the complete response. Never use
+the HTTP status code as the command exit code.</p>
+</dd>
+<dt><span class="docutils literal">result.code_source</span></dt>
+<dd><p><span class="docutils literal">&quot;console&quot;</span> for an exit code from the console or <span class="docutils literal">&quot;inferred&quot;</span> for
+a code that the Wizard generates.</p>
+</dd>
+<dt><span class="docutils literal">result.error_status</span></dt>
+<dd><p><span class="docutils literal">True</span> for a nonzero code and <span class="docutils literal">False</span> for zero.</p>
+</dd>
+<dt><span class="docutils literal">result.console_id</span></dt>
+<dd><p>The remote console ID for this command.</p>
+</dd>
+</dl>
+<p>If the console supplies no code, the Wizard checks the response for
+errors. It sets the code to 1 if it finds an error and 0 otherwise.
+An inferred zero cannot confirm that a command succeeded silently.</p>
+<p>If the response is incomplete, the Wizard stops the run even with
+<span class="docutils literal">check=False</span>. Check the remote state before you repeat the command.</p>
+</section>
+</section>
+</article><nav><a href="PythonScripts.html">Previous — Open a console and send commands</a><a href="ScriptGlobals.html">Next — Use global values</a></nav><h2 id="topics">Script topics</h2><nav aria-label="Script topics"><a href="PythonScripts.html">Open a console and send commands</a><a href="ScriptResults.html">Use command output</a><a href="ScriptGlobals.html">Use global values</a><a href="ScriptControl.html">Use conditions and loops</a><a href="ScriptCalls.html">Call a subscript</a><a href="ScriptInputs.html">Ask for input</a><a href="ScriptCommands.html">Stop a script and use other commands</a><a href="ScriptReference.html">Script syntax reference</a></nav></body></html>

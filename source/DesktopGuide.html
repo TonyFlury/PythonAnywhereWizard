@@ -1,0 +1,1020 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Desktop user guide</title>
+<style>
+body{font:17px/1.55 system-ui;color:#192f41;margin:2rem auto;max-width:64rem;padding:0 1rem}
+a,h2{color:#096b66}nav{display:grid;gap:.5rem}article{margin:3rem 0;border-top:2px solid #096b66}
+img{max-width:100%;height:auto}figure{margin:1rem 0}figcaption{font-style:italic}
+pre{overflow:auto;padding:1rem;background:#f2f5f8}td,th{border:1px solid #cbd6de;padding:.5rem}
+table{border-collapse:collapse;display:block;overflow:auto}code{overflow-wrap:anywhere}
+</style><body>
+<a href="WizardHelp.html">Full help</a><article><section id="DesktopGuide-desktop-user-guide">
+<h2>Desktop user guide</h2>
+<p>The screenshots show the Qt desktop with sample accounts. The desktop
+can read server information, send console commands and display audit
+records. You can also run saved scripts. See <a class="reference external" href="GettingStarted.html">Getting Started</a> for the launch command.</p>
+<section id="DesktopGuide-current-desktop">
+<h3>Current desktop</h3>
+<p>Most buttons show only an icon. Move the pointer over a button to see
+its title. This guide uses that title in the instructions. To get more
+help, move the focus to the button and press <strong>F1</strong>. For a disabled
+button, select <strong>What's this?</strong> on the toolbar and then select the button.
+Dialog choices and session history headings keep their labels.</p>
+<figure>
+<img alt="Select the two storage folders at first start." src="images/setup.png" />
+<figcaption>
+<p>Select the two storage folders at first start.</p>
+</figcaption>
+</figure>
+<figure>
+<img alt="Locate an existing database after a storage error." src="images/recovery.png" />
+<figcaption>
+<p>Locate an existing database after a storage error.</p>
+</figcaption>
+</figure>
+<figure>
+<img alt="Use the installation tree and the toolbar to open windows." src="images/workspace.png" />
+<figcaption>
+<p>Use the installation tree and the toolbar to open windows.</p>
+</figcaption>
+</figure>
+<p>Use the vertical toolbar at the left edge to select <strong>Installations</strong>
+or <strong>Scripts</strong>. The selected icon shows which view is open.
+<strong>Installations</strong> shows the installation and app tree. Right-click an
+installation or app to see its actions.</p>
+<figure>
+<img alt="App context menu with script, audit and console actions." src="images/app-menu.png" />
+<figcaption>
+<p>Right-click an app to see the available actions.</p>
+</figcaption>
+</figure>
+<section id="DesktopGuide-file-menu">
+<h4>File menu</h4>
+<figure>
+<img alt="The File menu with Add installation, Add app and Settings." src="images/file-menu.png" />
+<figcaption>
+<p>Select an account action or change the Wizard settings.</p>
+</figcaption>
+</figure>
+<p>Select <strong>File</strong> &gt; <strong>Add installation</strong> to save a new account and its
+apps. To add an app to an existing installation, select <strong>File</strong> &gt;
+<strong>Add app</strong>. The initial selection follows the installation tree.
+Check the installation and enter a unique app name or domain.
+Select <strong>Add app</strong>. If the name already exists, check the installation
+or enter a different name. <strong>Cancel</strong> closes the dialog without changes.</p>
+<figure>
+<img alt="Add the Orders app to Production." src="images/add-app.png" />
+<figcaption>
+<p>Register an app on this computer.</p>
+</figcaption>
+</figure>
+<p>The Wizard saves the app in <span class="docutils literal">profiles.json</span> in the configuration
+folder. It does not create a web app on PythonAnywhere. To set the
+working directory or virtual environment, right-click the new app
+and select <strong>App settings</strong>.</p>
+</section>
+<section id="DesktopGuide-settings">
+<h4>Settings</h4>
+<p>Select <strong>File</strong> &gt; <strong>Settings</strong>. The dialog shows the saved choices.
+Select <strong>Save</strong> to apply the changes. <strong>Cancel</strong> and the window close
+button discard the changes.</p>
+<figure>
+<img alt="Settings with colours, browser permission and two local folders." src="images/browser-settings.png" />
+<figcaption>
+<p>Select Reset browser permission to clear a saved answer when you save.</p>
+</figcaption>
+</figure>
+<ul class="simple">
+<li><p><strong>UI colours</strong> changes the colours of the windows and controls.
+Select Teal (the default), Blue, Plum, Forest or Slate.</p></li>
+<li><p><strong>Console browser</strong> shows the current choice. Select <strong>Reset browser
+permission</strong> to clear the saved answer for all installations.
+If the Wizard already asks each time, the checkbox is disabled.</p></li>
+<li><p><strong>Configuration files</strong> specifies the private folder for installation
+files, app profiles and the script library.</p></li>
+<li><p><strong>SQLite databases</strong> specifies the private folder that contains the
+existing <span class="docutils literal">audit.sqlite</span> file.</p></li>
+</ul>
+<p>Colours and browser permission change when you save. To change either
+folder, enter an absolute path or select <strong>Browse</strong>. Use existing
+folders on a local disk. If a check fails, correct the path or check
+access to the folder and the database. The Wizard does not move files
+or create a replacement database. Restart the Wizard to use new paths.
+Until then, it continues to use the previous folders.</p>
+</section>
+<section id="DesktopGuide-scripts-menu">
+<h4>Scripts menu</h4>
+<figure>
+<img alt="The Scripts menu with Create script, Import, Export and New folder." src="images/scripts-menu.png" />
+<figcaption>
+<p>Create a script, import a script or export a copy.</p>
+</figcaption>
+</figure>
+<p>Select <strong>Scripts</strong> &gt; <strong>Create script</strong> to open a blank editor.
+Enter a file name with the <span class="docutils literal">.paw</span> extension. Enter the script and
+select <strong>Save script</strong> to check the syntax and save it in the library.
+Each new editor keeps its own changes. The Wizard creates no file
+until you save the script.</p>
+<p>Select <strong>Scripts</strong> &gt; <strong>Import</strong>. Select a UTF-8 <span class="docutils literal">.paw</span> file.
+<strong>Cancel</strong> leaves the workspace unchanged. If the editor shows a read
+error, check the file and its encoding. Review the script and select
+<strong>Save script</strong> to add it to the library. The import does not run it.</p>
+<p>Select <strong>Scripts</strong> &gt; <strong>Export</strong>. Select <strong>Library</strong> for a saved file
+or <strong>Editor</strong> for the current text, including unsaved changes.
+If the list is empty, open an editor or import a script first.</p>
+<figure>
+<img alt="Select the editor copy of Deploy/Checks/verify.paw for export." src="images/export-script.png" />
+<figcaption>
+<p>Check the source before you select a destination.</p>
+</figcaption>
+</figure>
+<p>Select <strong>Choose destination</strong>. Save the copy as a UTF-8 <span class="docutils literal">.paw</span> file.
+Use a new name to keep an existing destination file. <strong>Cancel</strong> in
+either dialog stops the export. If the write fails, check the folder
+permissions or select a different destination. The editor keeps its
+unsaved changes. Export does not run the script.</p>
+</section>
+<section id="DesktopGuide-help-menu">
+<h4>Help menu</h4>
+<figure>
+<img alt="The Help menu with Full Help, What's this and About." src="images/help-menu.png" />
+<figcaption>
+<p>Select the guide, help for a control or application information.</p>
+</figcaption>
+</figure>
+<p>Select <strong>Help</strong> &gt; <strong>Full Help</strong> to request a new tab in your default
+browser. The guide and its screenshots are local files. You can read
+them offline. If the guide does not open, check the default browser
+and the file path in the message.</p>
+<p>Select <strong>Help</strong> &gt; <strong>What's this?</strong> and then select a control. Press
+<strong>Esc</strong> to cancel. Select <strong>Help</strong> &gt; <strong>About</strong> to check the version
+and connection mode. Select <strong>Close</strong> to return to the workspace.</p>
+<figure>
+<img alt="About PythonAnywhere Wizard with the version and connection mode." src="images/about.png" />
+<figcaption>
+<p>Check the current version and mode.</p>
+</figcaption>
+</figure>
+</section>
+<section id="DesktopGuide-organise-the-script-library">
+<h4>Organise the script library</h4>
+<p>Select <strong>Scripts</strong> on the left. The tree shows folders and <span class="docutils literal">.paw</span>
+files in the local script library. Existing files stay in the root
+folder. Expand a folder to see its contents. The Wizard saves the
+state of each folder when you close the application.</p>
+<p>Double-click a script or select it and press <strong>Enter</strong> to edit it.
+Opening a script does not run it. The editor, script selection dialog
+and export dialog show the path from the library root. Check this
+path when two folders contain a file with the same name.</p>
+<figure>
+<img alt="The editor shows verify.paw from Deploy/Checks. Maintenance has a second verify.paw." src="images/scripts-nav.png" />
+<figcaption>
+<p>Check the folder path in the editor title.</p>
+</figcaption>
+</figure>
+<p>Right-click a folder to add an item to it. Right-click a script to
+add an item to the same folder. Right-click an empty area of the tree
+to add an item at the root.</p>
+<figure>
+<img alt="Script menu with New folder, Create script, Import and Move or rename." src="images/script-menu.png" />
+<figcaption>
+<p>Select an action for the current location.</p>
+</figcaption>
+</figure>
+<p>To make a folder, select <strong>New folder</strong>. You can also use <strong>Scripts</strong>
+&gt; <strong>New folder</strong> on the menu bar. Check the initial path. Enter the
+folder name and select <strong>Create folder</strong>. To create more than one level,
+use a slash between names, for example <span class="docutils literal">Deploy/Checks/Database</span>.</p>
+<figure>
+<img alt="Create the Database folder below Deploy and Checks." src="images/script-folder.png" />
+<figcaption>
+<p>Enter the path from the library root.</p>
+</figcaption>
+</figure>
+<p>Use <strong>Create script</strong> or <strong>Import</strong> to open a new editor for the
+selected folder. Check the path before you select <strong>Save script</strong>.
+You can enter a path such as <span class="docutils literal">Deploy/Checks/verify.paw</span> directly.
+The Wizard creates missing folders when you save. An import copies
+one file. It does not import the subscripts that the file uses.</p>
+<p>To move or rename an item, right-click it and select <strong>Move or rename</strong>.
+Enter the new path. The destination folder must exist. Keep the
+<span class="docutils literal">.paw</span> extension for a script. Select <strong>Move or rename</strong> to apply
+the change. Moving a folder moves all its contents. The Wizard updates
+open window paths and keeps unsaved edits. Check subscript references
+after the move. The Wizard does not change the script text.</p>
+<figure>
+<img alt="Rename verify.paw to verify-app.paw in Deploy/Checks." src="images/script-move.png" />
+<figcaption>
+<p>Check the destination before you move the item.</p>
+</figcaption>
+</figure>
+<p><strong>Cancel</strong> closes either path dialog without changes. If the destination
+exists, enter a different path. Use a relative path without symbolic
+links or parent directory references. If a file is unavailable, check
+the library folder and reopen the Scripts view.</p>
+</section>
+<section id="DesktopGuide-default-django-deployment-script">
+<h4>Default Django deployment script</h4>
+<p>Select <strong>Scripts</strong> on the left. Expand <strong>Django</strong> and open
+<span class="docutils literal">deploy.paw</span>. The Wizard adds the template once to each local
+library. It keeps an existing file at that path. If you move or
+remove the template, the Wizard does not add it again at startup.</p>
+<figure>
+<img alt="The editor shows Django/deploy.paw with the Git and Django commands and the reload step." src="images/django-deploy.png" />
+<figcaption>
+<p>Review the deployment sequence in the script editor.</p>
+</figcaption>
+</figure>
+<p>Select <strong>Execute script</strong> from the app menu to review the template.
+Before you run it, check that the app profile selects the
+virtual environment and the directory that contains <span class="docutils literal">manage.py</span>.
+The current Git branch must be a clean checkout of <span class="docutils literal">master</span>.</p>
+<p>The template uses one Bash console. It requests a fast-forward pull
+from <span class="docutils literal">origin/master</span>. It then requests database migration and static
+file collection without prompts. The last step requests a reload of
+the selected web app. A command failure stops the sequence. The script
+does not reverse completed steps.</p>
+</section>
+<section id="DesktopGuide-browse-remote-files">
+<h4>Browse remote files</h4>
+<p>Right-click an installation or app and select <strong>File explorer</strong>.
+Each explorer opens in a separate dock. Check the target in the title.
+The explorer reads files and folders. It does not change them on the server.</p>
+<figure>
+<img alt="File explorer for the Portal app with folders, files and a README preview." src="images/file-explorer.png" />
+<figcaption>
+<p>Select a file to preview its text or download a local copy.</p>
+</figcaption>
+</figure>
+<p>An installation starts in the account home directory. An app uses
+<strong>Remote directory</strong> from the default profile. If the field is empty,
+the Wizard uses the working directory or source directory from the
+server app record. If neither is available, set <strong>Remote directory</strong>
+in <strong>App settings</strong> and reopen the explorer.</p>
+<ul class="simple">
+<li><p>Double-click a folder or select it and press <strong>Enter</strong>. Select <strong>Up</strong>
+to go to the parent folder. <strong>Root</strong> returns to the starting folder.</p></li>
+<li><p>Enter an absolute folder path within the starting folder. Press
+<strong>Enter</strong> or select <strong>Refresh</strong> to read it. If the request fails,
+check the path, account permissions and connection.</p></li>
+<li><p>Type part of a name in <strong>Filter files and folders</strong>. The filter applies
+to the current folder. Clear the field to show all available names.</p></li>
+<li><p>Select <strong>Preview</strong> or double-click a file to read the first 64 KiB
+as UTF-8 text. Use <strong>Download…</strong> for binary files or the complete file.</p></li>
+<li><p>Select <strong>Download…</strong> and choose a local file. Confirm replacement
+only if you can discard the old local copy. <strong>Cancel</strong> stops the
+request before the transfer starts. Check free space and write
+permissions if a download fails.</p></li>
+</ul>
+<p>The server returns up to 1,000 paths per request, including subfolders.
+If the list is incomplete, open a subfolder or enter its path directly.</p>
+<p>Close the dock to remove the explorer. A download that has started can
+finish after you close the dock. The Wizard restores the folder and name
+filter of each open explorer at startup. It does not reopen a preview
+or repeat a download. Restart online to use the explorer in a saved
+offline workspace.</p>
+<figure>
+<img alt="Enter a new account in the installation dialog." src="images/installation.png" />
+<figcaption>
+<p>Enter a new account in the installation dialog.</p>
+</figcaption>
+</figure>
+<figure>
+<img alt="Review an account and its repository." src="images/installation-view.png" />
+<figcaption>
+<p>Review an account and its repository.</p>
+</figcaption>
+</figure>
+<figure>
+<img alt="Set the local and remote paths for an app profile." src="images/app-settings-view.png" />
+<figcaption>
+<p>Set the local and remote paths for an app profile.</p>
+</figcaption>
+</figure>
+<figure>
+<img alt="Select a script to review." src="images/scripts-picker.png" />
+<figcaption>
+<p>Select a script to review.</p>
+</figcaption>
+</figure>
+<figure>
+<img alt="Select an existing console." src="images/console-picker.png" />
+<figcaption>
+<p>Select an existing console.</p>
+</figcaption>
+</figure>
+<figure>
+<img alt="Select the scope of the audit trail." src="images/audit-trail-picker.png" />
+<figcaption>
+<p>Select the scope of the audit trail.</p>
+</figcaption>
+</figure>
+</section>
+<section id="DesktopGuide-review-the-audit-trail">
+<h4>Review the audit trail</h4>
+<p>Select <strong>Audit trail</strong> on the toolbar. Select an installation and
+<strong>All applications</strong> to see each app. To compare installations,
+select <strong>All installations</strong>. This option is available if you have
+more than one installation. Select <strong>Open window</strong>. To leave the
+workspace unchanged, select <strong>Cancel</strong>.</p>
+<p>You can also right-click an installation or an app and select
+<strong>Audit trail</strong>. The tree omits the installation level if the view
+contains only one installation. It omits the app level if only one
+app applies. An app with no records has no child entries.</p>
+<figure>
+<img alt="Portal and Reports in one installation. Portal shows script runs and Bash sessions." src="images/audit-apps.png" />
+<figcaption>
+<p>Review the script runs and console sessions for each app.</p>
+</figcaption>
+</figure>
+<p>Expand <strong>Scripts</strong> to see the latest run first. Expand a run to see
+its commands and subscripts in execution order. Expand a console type
+to see the sessions in order of start time, with the latest first.
+Select a record to read its details and output. The Wizard saves the
+expanded branches separately for each window.</p>
+<p>The <strong>Create console</strong> entry shows the request and its result together.
+Select the entry to see who made the request and when the Wizard sent
+it and received confirmation. This view also applies to saved records.
+If the status is <strong>Unconfirmed</strong>, check the server console list before
+you try again. The server can create a console even if the Wizard does
+not receive the response.</p>
+<figure>
+<img alt="One Create console entry with the request and confirmation times below it." src="images/audit-creation.png" />
+<figcaption>
+<p>Review the creation of console 42.</p>
+</figcaption>
+</figure>
+<p>Each <strong>Terminate console</strong> entry shows one request and its result.
+Select it to see the operator and both times. <strong>Terminated</strong> means
+the console is closed. <strong>Failed</strong> means the console was still active
+when the Wizard checked it. If the status is <strong>Uncertain</strong> or
+<strong>Unconfirmed</strong>, check the server before you try again.</p>
+<figure>
+<img alt="A single termination entry with the request and confirmation times for console 42." src="images/audit-termination.png" />
+<figcaption>
+<p>Review a termination request and its result.</p>
+</figcaption>
+</figure>
+<p>For older sessions, the start time can be the time of the first
+recorded command. <strong>Unknown</strong> identifies sessions for which the
+Wizard cannot find the console type. Close the window and open it
+again to include new records.</p>
+</section>
+<section id="DesktopGuide-arrange-the-workspace">
+<h4>Arrange the workspace</h4>
+<p>Select the active icon again or select the left arrow to collapse
+the panel. The vertical toolbar stays visible. Select either icon to
+open that view. Select the right arrow to restore the last view.
+You can also select <strong>Layout</strong> &gt; <strong>Show left panel</strong>.</p>
+<p>The panel extends from the main toolbar to the status bar. Windows at
+the top and bottom stay to its right. The Wizard saves the selected
+view, panel width, visibility and tree expansion when you exit.</p>
+<figure>
+<img alt="The installation tree extends from the toolbar to the status bar." src="images/navigation-anchor.png" />
+<figcaption>
+<p>The top and bottom windows share the space to the right of the tree.</p>
+</figcaption>
+</figure>
+<figure>
+<img alt="The collapsed panel shows the two navigation icons and a right arrow." src="images/collapsed.png" />
+<figcaption>
+<p>Select an icon to open the panel.</p>
+</figcaption>
+</figure>
+<p>Select <strong>Layout</strong> on the toolbar to arrange the open windows. Close
+the menu without a selection to keep the current arrangement. A layout
+changes the position and size of windows. It keeps the same consoles,
+targets, editor contents and audit records.</p>
+<figure>
+<img alt="Layout menu with four window arrangements and Show left panel." src="images/layout-menu.png" />
+<figcaption>
+<p>Open the required windows to enable an arrangement.</p>
+</figcaption>
+</figure>
+<p><strong>Tiled</strong> puts all open windows in a grid. Use it to compare windows
+side by side. This also separates windows that shared a tab group.</p>
+<figure>
+<img alt="A script editor, an audit trail and two consoles in a grid." src="images/tiled.png" />
+<figcaption>
+<p>Each window has its own area.</p>
+</figcaption>
+</figure>
+<p><strong>Cascade</strong> floats the windows over the workspace. Each window starts
+to the left of and below the previous window. Select a visible part
+of a window to bring it to the front. Select <strong>Tiled</strong> to dock all
+windows again.</p>
+<figure>
+<img alt="Four floating windows in a stack from the upper right to the lower left." src="images/cascade-screen.png" />
+<figcaption>
+<p>Use the exposed edges to select a window.</p>
+</figcaption>
+</figure>
+<p><strong>Audit on right</strong> puts audit trails in the right column and all other
+windows in the left column. Open an audit trail and at least one other
+type of window to use this layout.</p>
+<figure>
+<img alt="An audit trail beside the editor and two console windows." src="images/audit-right.png" />
+<figcaption>
+<p>Keep the audit trail visible while you work.</p>
+</figcaption>
+</figure>
+<p><strong>Consoles below</strong> puts consoles side by side below the other windows.
+Open a console and at least one other type of window to use this layout.</p>
+<figure>
+<img alt="Two consoles below a script editor and an audit trail." src="images/consoles-below.png" />
+<figcaption>
+<p>Monitor the consoles while you review the script and audit trail.</p>
+</figcaption>
+</figure>
+<figure>
+<img alt="View an audit record and a script side by side." src="images/docks.png" />
+<figcaption>
+<p>View an audit record and a script side by side.</p>
+</figcaption>
+</figure>
+<figure>
+<img alt="Floating script editor with a question mark beside Save script." src="images/editor.png" />
+<figcaption>
+<p>Select the question mark to open the scripting language guide.</p>
+</figcaption>
+</figure>
+<figure>
+<img alt="A public Python shell in a console dock with a command field below it." src="images/embedded-console.png" />
+<figcaption>
+<p>This example uses the public Python shell. Enter a command in the lower field.</p>
+</figcaption>
+</figure>
+</section>
+<section id="DesktopGuide-create-a-console">
+<h4>Create a console</h4>
+<p>Right-click an app. Select <strong>Open console</strong> and <strong>New console…</strong>.
+You can also select <strong>Console</strong> on the toolbar. Select the installation,
+app and <strong>New console…</strong>. Select <strong>Open window</strong>. You need an online
+connection. You can create a console when the list is empty.</p>
+<figure>
+<img alt="New console dialog for the Portal app with Bash selected." src="images/new-console.png" />
+<figcaption>
+<p>Check the installation, app and default profile before creation.</p>
+</figcaption>
+</figure>
+<p>To change the profile, select <strong>Cancel</strong> and open <strong>App settings</strong>.
+Select a console type. Enter an optional <strong>Friendly name</strong> to identify
+the console in the Wizard. The Wizard saves this name locally.</p>
+<ul class="simple">
+<li><p><strong>Bash</strong> is the default. The Wizard activates the virtual environment
+from the profile if you specified one.</p></li>
+<li><p><strong>Python 3</strong> starts the Python interpreter.</p></li>
+<li><p><strong>Django shell</strong> starts the Python shell for the project. Set the
+remote directory to the folder that contains manage.py.</p></li>
+<li><p><strong>PostgreSQL</strong> requires database access on the account. Use the host,
+port, database name and user from the server database settings.</p></li>
+</ul>
+<figure>
+<img alt="PostgreSQL connection fields in the New console dialog." src="images/new-postgres.png" />
+<figcaption>
+<p>Enter the database connection details. Keep passwords out of the Wizard.</p>
+</figcaption>
+</figure>
+<p>Select <strong>Create console</strong> to confirm. <strong>Cancel</strong> closes the dialog
+without a request. The Wizard records the request in the audit trail,
+updates the list and opens a dock for the new ID. If creation fails,
+check the account limits and the list on the website before you try again.</p>
+</section>
+<section id="DesktopGuide-give-permission-to-open-the-browser">
+<h4>Give permission to open the browser</h4>
+<p>PythonAnywhere creates the console before it starts the process.
+To start the process, connect to the console in a browser. The Wizard
+asks for permission to open the embedded browser.</p>
+<figure>
+<img alt="Browser permission dialog with Yes, No and a checkbox to save the answer." src="images/browser-consent.png" />
+<figcaption>
+<p>Check the installation, app, console ID and website before you answer.</p>
+</figcaption>
+</figure>
+<ul class="simple">
+<li><p>Select <strong>Yes</strong> to open the console in the embedded browser.</p></li>
+<li><p>Select <strong>No</strong> to keep the browser closed. The console waits for a
+connection. To try again, select <strong>Open PythonAnywhere</strong> in the pane.</p></li>
+<li><p>Select <strong>Don’t show this again</strong> before you select <strong>Yes</strong> or <strong>No</strong>
+to save your answer. The Wizard uses this answer for new and
+replacement consoles on all installations, including after a restart.</p></li>
+</ul>
+<p>The checkbox is clear by default. If you close the dialog or press
+<strong>Esc</strong>, the browser stays closed. The Wizard does not save an answer.</p>
+<p>To change a saved answer, select <strong>File</strong> &gt; <strong>Settings</strong>. Select
+<strong>Reset browser permission</strong> and then <strong>Save</strong>. To start a waiting
+console after a saved <strong>No</strong>, select <strong>Open PythonAnywhere</strong> and then <strong>Yes</strong>.</p>
+<p>Sign in to the selected account in the embedded browser. The API token
+does not sign you in to the website. Each installation has a private
+browser session. Sign in again after you restart the Wizard. If a
+database needs a password, complete that step on the PythonAnywhere
+website. Do not put a password in the command field.</p>
+<p>The Wizard checks the session after five seconds. If the browser does
+not open, select <strong>Open PythonAnywhere</strong> or open the address in the pane.
+The Wizard checks the browser connection and setup response automatically
+for up to one minute. The pane changes to <strong>Interactive</strong> when the
+check succeeds. You can then type a command.</p>
+<p>If the automatic checks stop before you sign in, select <strong>Read latest
+output</strong> to resume them. The Wizard checks for a delayed response
+without sending the setup command again.</p>
+<p>The browser shows the actual terminal. You can see setup commands and
+a verification code that starts with <strong>PAW:</strong>. These commands check
+the directory and the virtual environment. Do not copy or repeat them.</p>
+<p>If setup fails, check the message above the terminal. The audit trail
+keeps the full setup command and response.</p>
+<p>If the Bash check reports a profile error, correct the setting in
+<strong>App settings</strong> and create a new console.</p>
+</section>
+<section id="DesktopGuide-select-the-app-directory">
+<h4>Select the app directory</h4>
+<p>When you open a console for an app, the Wizard changes to the app
+directory before it enables input. Set <strong>Remote directory</strong> in the
+default profile under <strong>App settings</strong>. Use an absolute server path.
+If this field is empty, the Wizard uses the working directory or source
+directory from the server app record. If neither is available, the
+console keeps its current directory.</p>
+<p>For an existing session, leave the console at its normal prompt.
+If the Wizard cannot identify the prompt, return to the prompt and
+select <strong>Read latest output</strong>. If another app uses the same console,
+open a new console. Restoring the workspace or opening a second view
+of the same session does not repeat the directory change.</p>
+</section>
+<section id="DesktopGuide-activate-the-bash-virtual-environment">
+<h4>Activate the Bash virtual environment</h4>
+<p>In <strong>App settings</strong>, set <strong>Virtual environment</strong> to the remote
+environment directory. For example, enter /home/example/.virtualenvs/portal.
+Save the profile as the default. If the field is empty, the Wizard uses
+the virtual environment path from the server app record, if available.</p>
+<p>When you open a new or existing Bash console for the app, the Wizard
+activates the environment before it enables input. You can leave
+<strong>Remote directory</strong> empty. The Wizard reuses a matching active
+environment. If a different environment is active, open a new console
+for the app. If activation fails, check the path and the bin/activate
+file on the server. Correct the profile and reopen the console.</p>
+</section>
+<section id="DesktopGuide-view-an-existing-console">
+<h4>View an existing console</h4>
+<p>Open a console from the app menu to see the live browser page.
+In offline mode, the Wizard shows only the saved output. When the
+Wizard restores a window, it does not open a browser. Select
+<strong>Read latest output</strong> to connect again when you are online.</p>
+<p>If you cannot connect, check the network. If you reached the request
+limit, wait one minute. Then select <strong>Read latest output</strong>. A failed
+request or unchanged output does not show that the session ended.</p>
+</section>
+<section id="DesktopGuide-manage-a-console">
+<h4>Manage a console</h4>
+<p>Open the console and select <strong>Manage</strong> at the bottom of its pane.
+Check the installation, app, console type and ID in the title.
+The same remote ID can appear in more than one pane.</p>
+<figure>
+<img alt="Manage menu with Rename console and Terminate console." src="images/manage-console.png" />
+<figcaption>
+<p>Choose the action for this console.</p>
+</figcaption>
+</figure>
+<p><strong>Rename a console</strong></p>
+<p>Select <strong>Rename console…</strong>. Enter a <strong>Friendly name</strong> of up to 80
+characters. Select <strong>Save name</strong>. Clear the field and save it to show
+the server name again. Select <strong>Cancel</strong> or close the dialog to keep
+the previous name.</p>
+<figure>
+<img alt="Rename console dialog with the local name Deployment for Bash console 42." src="images/rename-console.png" />
+<figcaption>
+<p>Check the console ID before you save the name.</p>
+</figcaption>
+</figure>
+<p>The Wizard saves the name on this computer. It updates all open views,
+the console selector and the app menu. The name stays with the console
+after a restart or an idle replacement. The server session and earlier
+audit records stay unchanged.</p>
+<p><strong>Terminate a console</strong></p>
+<p>Close the pane to leave the remote process running. To stop the process,
+connect to the installation and select <strong>Manage</strong> &gt; <strong>Terminate console…</strong>.</p>
+<figure>
+<img alt="Confirmation for Bash console 42 with Cancel as the default action." src="images/terminate-console.png" />
+<figcaption>
+<p>Check the installation, app, name, type and ID before you stop the process.</p>
+</figcaption>
+</figure>
+<p><strong>Warning.</strong> Termination can interrupt running commands and discard
+unsaved work in all views, including the browser. Select <strong>Cancel</strong>
+or close the dialog to leave the session unchanged.</p>
+<p>Select <strong>Terminate console</strong> to confirm. The Wizard records the request,
+stops input in all views and checks the server list. After termination,
+the panes show <strong>History — Read only</strong>. The saved output and audit
+records remain available. The Wizard does not replace this console.</p>
+<p>If the request fails, the Wizard checks the list and the console ID.
+If the console still exists, select <strong>Read latest output</strong> to reconnect.
+If the status is unknown, check the console on PythonAnywhere before
+you try again. The Wizard does not repeat a termination request.</p>
+</section>
+<section id="DesktopGuide-recover-a-console">
+<h4>Recover a console</h4>
+<p>The Wizard checks the console list and the console ID after 15 minutes
+without activity. It also checks the session before it sends the first
+command after this interval. If the check starts when you press <strong>Enter</strong>,
+check the prompt again. Press <strong>Enter</strong> again only if you still want
+to send the line.</p>
+<p>If the server confirms that an idle console expired, the Wizard requests
+one replacement for all open views. A saved window can open without a
+live console. Restoring the workspace does not create a remote session.</p>
+<p>If the server gives no cause for closure, the Wizard always asks for
+confirmation before it creates a replacement. The idle interval and
+a missing console ID cannot confirm that the console expired.</p>
+<p>If the pane shows <strong>History — Read only</strong>, select <strong>Open PythonAnywhere</strong>
+to check the account. To request a new process, select <strong>Replace console</strong>.
+If the Wizard has no saved executable, select the console type. Check the
+installation, app, profile and old ID. Select <strong>Yes</strong> to continue or
+<strong>Cancel</strong> to keep the current view. If the server did not confirm
+creation, check the account before you try again.</p>
+<figure>
+<img alt="Saved output for console 42 with the replacement and browser controls." src="images/missing-console.png" />
+<figcaption>
+<p>Check the account before you request a replacement.</p>
+</figcaption>
+</figure>
+<p>The Wizard uses the saved executable, arguments and remote directory.
+It applies the saved virtual environment and Django settings where
+applicable. The new console has a different ID. The Wizard asks for
+browser permission or uses your saved answer. If you give permission,
+one browser page starts the session for all panes. Sign in to the correct account.
+Select <strong>Open PythonAnywhere</strong> to open the page again.
+The Wizard starts automatic checks after five seconds. If the checks
+stop after one minute, select <strong>Read latest output</strong> to resume them.</p>
+<figure>
+<img alt="The replacement console waits for a browser connection." src="images/replacement.png" />
+<figcaption>
+<p>Wait for the browser connection before you use the terminal.</p>
+</figcaption>
+</figure>
+<p>Input stays locked until the setup check succeeds. If the check fails,
+check the remote directory, environment and console prompt in the browser.
+Correct the cause before you repeat the check. The audit trail records
+the old and new IDs and the setup command.</p>
+<p>When <strong>Live</strong> appears, check the new ID and profile. The new process
+does not retain variables, running programs or database transactions.
+Check the result of an interrupted command before you repeat it.
+The Wizard does not send old commands or saved output to the new session.</p>
+<figure>
+<img alt="A live prompt below a separate read-only section for console 42." src="images/session-history.png" />
+<figcaption>
+<p>Select a history heading to show or hide that session.</p>
+</figcaption>
+</figure>
+<p>Each history heading shows the console ID and the session times in UTC.
+If the server did not supply a start time, the Wizard uses the time
+when it first opened the pane. Enter text in <strong>Find in history</strong> and
+select <strong>Find next</strong>. Select and copy text from the saved display.
+The Wizard saves each section's open or closed state with the window.</p>
+</section>
+<section id="DesktopGuide-enter-a-command">
+<h4>Enter a command</h4>
+<p>When the pane shows <strong>Interactive</strong>, check the console name and ID.
+Select the field below the browser. Type one command. Use <strong>Up</strong> and
+<strong>Down</strong> to recall commands. Press <strong>Enter</strong> to submit the line.
+The Wizard saves the line in the audit trail before it sends the line
+to the server. It does not add a recording command to your line.</p>
+<p>Do not enter secrets. The audit trail includes the command and the
+response. Use commands that return to a prompt without further input.
+The Wizard uses the prompt to estimate when the response ends.
+Text that looks like a prompt can end the recording too soon.
+If the connection fails or the prompt does not return within two
+minutes, check the console before you try again. The command can
+continue on the server.</p>
+<p>The Wizard saves up to 65,536 characters per console in the
+<span class="docutils literal"><span class="pre">console-cache</span></span> folder beside the audit database. The files contain
+terminal output in plain text, including any sensitive data that the
+console displayed. Keep this folder private.</p>
+<p>Use the scroll bar or mouse wheel to read earlier lines. Resize the
+dock to change the display area. For saved output, the Wizard keeps
+up to 1,000 earlier lines. It interprets cursor movement,
+colour changes and erase commands. If two snapshots have no overlap,
+the Wizard resets the screen and reports a gap. Earlier output can be
+missing from the first snapshot.</p>
+<figure>
+<img alt="Check the account usage. This example is offline." src="images/statistics-view.png" />
+<figcaption>
+<p>Check the account usage. This example is offline.</p>
+</figcaption>
+</figure>
+<figure>
+<img alt="Review scheduled tasks. This example is offline." src="images/scheduled-tasks-view.png" />
+<figcaption>
+<p>Review scheduled tasks. This example is offline.</p>
+</figcaption>
+</figure>
+<figure>
+<img alt="Select local log files to check for errors." src="images/log-analyser-view.png" />
+<figcaption>
+<p>Select local log files to check for errors.</p>
+</figcaption>
+</figure>
+</section>
+</section>
+<section id="DesktopGuide-startup-windows-planned-workflows">
+<h3>Startup windows (planned workflows)</h3>
+<section id="DesktopGuide-first-start">
+<h4>First start</h4>
+<p>The storage dialog shows two paths. <strong>Configuration files</strong> contains
+the installation and app settings. <strong>SQLite databases</strong> contains the
+audit trail. Check both paths. Select <strong>Browse</strong> to change a path.
+Save the settings to continue. If you cancel, the Wizard stops setup
+without saving the incomplete settings. See <a class="reference external" href="ApplicationSettings.html">Application settings and storage</a>.</p>
+</section>
+<section id="DesktopGuide-startup-checks-and-recovery">
+<h4>Startup checks and recovery</h4>
+<p>The Wizard checks access to both directories before it opens the audit
+database. If a location is unavailable, select the original directory
+again. Check the path before you create a new database.</p>
+<p>The Wizard checks the database format before it restores the workspace.
+For a supported older format, it makes a backup before the upgrade.
+If the upgrade fails, use the database path, failed step and backup path
+in the error message to identify the problem. Keep the original file
+and backup. Script execution and console input stay disabled until
+the checks succeed. See <a class="reference external" href="AuditTrail.html">Audit trail interface</a>.</p>
+</section>
+</section>
+<section id="DesktopGuide-main-window">
+<h3>Main window</h3>
+<p>Select <strong>Installations</strong> on the left. Expand an installation to see
+its web apps. The main workspace is empty on the first start. Selecting
+a tree item does not open a window or change the target of an open window.</p>
+<p>Use the context menu of an app to work on that app. Use the context
+menu of an installation to review all its apps or select an app for
+an operation. The toolbar lets you select a target independently.</p>
+<table>
+<caption>Toolbar actions</caption>
+<thead>
+<tr><th class="head"><p>Action</p></th>
+<th class="head"><p>Selection</p></th>
+<th class="head"><p>Window</p></th>
+</tr>
+</thead>
+<tbody>
+<tr><td><p><strong>Scripts</strong></p></td>
+<td><p>Select an installation, an app and a script.</p></td>
+<td><p>Review the parameters and start a run.</p></td>
+</tr>
+<tr><td><p><strong>Audit trail</strong></p></td>
+<td><p>Select an installation and one app or all its apps.</p></td>
+<td><p>Review the execution tree.</p></td>
+</tr>
+<tr><td><p><strong>Console</strong></p></td>
+<td><p>Select an installation, an app and an available console.</p></td>
+<td><p>View output or enter commands.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="DesktopGuide-dockable-windows">
+<h3>Dockable windows</h3>
+<p>Check the installation and app in the window title before you act.
+Each window keeps its own target. You can open two views of one app or
+compare apps on different installations.</p>
+<ul class="simple">
+<li><p>Drag a title bar to the edge of the workspace to dock a window.</p></li>
+<li><p>Drag a window next to another window to see both at the same time.
+Drag the divider to change their relative sizes.</p></li>
+<li><p>Group windows in tabs to use the same area. Select a tab to show it.</p></li>
+<li><p>Drag a window out of the workspace to float it. Move it to another
+monitor if necessary. Drag it back to a docking area to dock it again.</p></li>
+<li><p>Close a window to remove it from the workspace. A running script
+continues. Closing a console window leaves the remote session active.</p></li>
+</ul>
+<p>At the next start, the Wizard restores window positions, sizes, targets,
+tab groups and active tabs. It restores expanded and collapsed tree
+items and history sections. If a target is unavailable, the affected
+window identifies it. Other windows remain available. Restoration
+never starts a script or sends a console command.</p>
+</section>
+<section id="DesktopGuide-installation-and-app-settings">
+<h3>Installation and app settings</h3>
+<p>Use <strong>New installation</strong> to enter a name, connection settings and a
+GitHub repository. Save the installation to add it to the tree.
+Open <strong>App settings</strong> to select a profile. Check the local directory,
+remote working directory, virtual environment and Django settings.
+See <a class="reference external" href="GettingStarted.html">Getting Started</a> for example profiles.</p>
+</section>
+<section id="DesktopGuide-script-library-and-editor">
+<h3>Script library and editor</h3>
+<p>Use <strong>Create script</strong> or <strong>Edit</strong> to open the dockable editor.
+Select <strong>Script language help</strong> (the question mark beside <strong>Save script</strong>)
+to open the language guide in a browser tab. You can use the guide offline.
+Select <strong>Next</strong> or <strong>Previous</strong> to move between pages. Select <strong>Script topics</strong>
+to go directly to a topic. Select <strong>Full help</strong> for the main contents.
+The editor keeps your unsaved changes. If the guide does not open, check
+the default browser and the file path in the message.</p>
+<p>Select <strong>Check syntax</strong>. If the Wizard finds an error, it shows the line
+and column below the script. The editor scrolls to the error and moves
+the cursor to that position. Correct the error and select <strong>Check syntax</strong> again.</p>
+<p>The editor shows the error name and message from Python. For example,
+<span class="docutils literal">IndentationError</span> indicates a problem with indentation. The Wizard also
+checks its script rules. A statement can be valid in Python and cause
+a <span class="docutils literal">SyntaxError</span> in a Wizard script.</p>
+<figure>
+<img alt="The cursor is on line 2. The message shows how to call python.run." src="images/editor-error.png" />
+<figcaption>
+<p>The editor shows how to correct a console command.</p>
+</figcaption>
+</figure>
+<p>For example, use <span class="docutils literal"><span class="pre">python.run(&quot;print(1)&quot;)</span></span> to send a command to the Python
+console. Use <span class="docutils literal">result = <span class="pre">python.run(&quot;print(1)&quot;)</span></span> to keep the result.</p>
+<p>Use <strong>Import</strong> and <strong>Export</strong> to exchange script files. Compare changes
+before you replace a file. Saving a script does not run it.
+See <a class="reference external" href="PythonScripts.html">Open a console and send commands</a>.</p>
+</section>
+<section id="DesktopGuide-script-execution-and-confirmation">
+<h3>Script execution and confirmation</h3>
+<p>Select <strong>Scripts</strong> on the main toolbar or <strong>Execute script</strong> in the
+app menu. Select the installation, app and saved script. Select
+<strong>Open window</strong>. Check the full library path and the source. Use
+<strong>Edit</strong> to change the file. Save changes before you start the run.</p>
+<figure>
+<img alt="The clock script in the review window with Edit and Run script controls." src="images/script-review.png" />
+<figcaption>
+<p>Check the selected script and target.</p>
+</figcaption>
+</figure>
+<p>Select <strong>Run script</strong>. The Wizard checks the saved file and its
+subscripts. If the main file changed, review the new text and select
+<strong>Run script</strong> again. If a check fails, correct the file or the
+subscript path. Only run scripts that you trust.</p>
+<figure>
+<img alt="The reason dialog identifies the installation, app and script." src="images/script-reason.png" />
+<figcaption>
+<p>Enter the reason for this run and select Continue.</p>
+</figcaption>
+</figure>
+<p>Enter the requested input values. The Wizard collects initial input
+assignments before confirmation. A later input request can occur
+during the run. If a script requests a release, select the tag from
+the installation's public GitHub repository.</p>
+<figure>
+<img alt="The input dialog requests a report name." src="images/script-input.png" />
+<figcaption>
+<p>Supply a value for the script.</p>
+</figcaption>
+</figure>
+<p>Check the target, profile, reason, known inputs and source hash.
+For a release, also check the repository, tag and commit ID.
+Select <strong>Run script</strong> to confirm. <strong>Cancel</strong> is the default. Closing
+this dialog cancels the request. Each repeat run needs a new reason
+and confirmation. If the initial audit write fails, no command starts.</p>
+<figure>
+<img alt="The confirmation dialog shows the report name, reason and SHA-256 digest." src="images/script-confirm.png" />
+<figcaption>
+<p>Check the details before you confirm the run.</p>
+</figcaption>
+</figure>
+<p>For remote commands, start the Wizard online. Select an idle console
+that matches the app profile. For Bash, Python or Django you can also
+select a new console. Allow the browser connection and sign in if
+necessary. For PostgreSQL, open the console and sign in before the run.
+If the check fails, verify the profile or use a new session.</p>
+<figure>
+<img alt="Select an existing Bash console or create a new one." src="images/script-choice.png" />
+<figcaption>
+<p>Select the console for this run. The script reuses the session.</p>
+</figcaption>
+</figure>
+<p>The Wizard can keep the browser page open in the background. If a
+sign-in window opens, sign in to the selected account. Open the console
+to see the live session. The command field stays locked during the run.
+You can close the console dock without stopping the recording.</p>
+<p>The browser shows extra commands that mark the start and end of each
+response. The Wizard uses these marks to separate script results.
+If the connection fails or the end mark does not arrive within two
+minutes, the Wizard stops the script. Check the audit trail and the
+server before you start another run. The Wizard does not repeat the command.</p>
+<p>The lower part of the review window shows progress. You can close the
+window during a run. The audit trail continues to collect output.
+Wait for the run to finish before you close the Wizard or start another
+run. Cancelling an input request stops the remaining steps. It does
+not reverse completed steps.</p>
+<figure>
+<img alt="The completed clock script shows the local date and UTC timestamp." src="images/script-complete.png" />
+<figcaption>
+<p>Use the audit ID to find this run again.</p>
+</figcaption>
+</figure>
+<p>You can test local logic, date formatting and audit messages offline.
+See <a class="reference external" href="ScriptGlobals.html">Use global values</a> for the clock example.</p>
+</section>
+<section id="DesktopGuide-audit-trail">
+<h3>Audit trail</h3>
+<p>Expand a run to see its subscript calls, commands and log messages.
+Select a script or subscript to see its SHA-256 digest. Check the
+operator, reason, parameter values, start time, duration and result.
+Select a console session to read its commands and responses in order.
+The audit tree and transcripts omit automatic console checks. These
+checks do not count as commands in an activity. The Wizard keeps the
+original records. The audit trail includes commands from the command field.</p>
+<p>Select a command to see only that command and its response. The Wizard
+uses the same view for earlier records. It shows the submitted command
+once. It applies recorded line edits before it checks for a command
+echo at the start of the response. It hides a matching echo. The saved data stays
+unchanged. If the console type is unknown, the prompt is <span class="docutils literal">&gt;</span>.</p>
+<figure>
+<img alt="A saved Django session with three commands and their responses." src="images/audit-session.png" />
+<figcaption>
+<p>Select the session to read the full transcript.</p>
+</figcaption>
+</figure>
+<p>The Wizard groups consecutive commands in the same console session.
+It measures the time from the end of one command to the start of
+the next. It rounds this interval to the nearest minute. An interval
+of more than 15 minutes starts a new activity. A session event or
+a missing time also separates commands. A single command stays directly
+under the session.</p>
+<p>Select <strong>Activity</strong> to read only the commands and responses in that
+group. Expand it to select one command. The same rules apply to older
+records. The Wizard keeps each command in the audit database.</p>
+<figure>
+<img alt="A selected activity shows two Django commands. A later command is outside the group." src="images/audit-activity.png" />
+<figcaption>
+<p>Read the commands in one activity.</p>
+</figcaption>
+</figure>
+<p>Select <strong>Execution details</strong> to see the operator, time, status, duration
+and console ID when available. Clear the check box to hide these details.
+The details are closed when you select another entry. For a script command,
+check the source of its return code. An inferred zero means that the
+Wizard detected no error.</p>
+<figure>
+<img alt="A Django command and its response above the open execution details." src="images/audit-command.png" />
+<figcaption>
+<p>Review the command and its response together.</p>
+</figcaption>
+</figure>
+<p><strong>Sent</strong> confirms delivery only. If the transcript shows <strong>Incomplete
+response</strong>, check the remote state before you repeat the command.</p>
+<p>Double-click a script or subscript in the audit tree to open
+<strong>Run output</strong>. This read-only window shows the recorded commands,
+messages and responses from the start of the selected invocation.</p>
+<figure>
+<img alt="A recorded clock script and its output in two adjacent windows." src="images/script-playback.png" />
+<figcaption>
+<p>Review a script without sending commands.</p>
+</figcaption>
+</figure>
+<p>An active run adds new output to the view. Playback of a
+completed run does not send commands. A gap indicates missing output.</p>
+</section>
+<section id="DesktopGuide-console-windows">
+<h3>Console windows</h3>
+<section id="DesktopGuide-open-and-manage-a-session">
+<h4>Open and manage a session</h4>
+<p>Open the app's <strong>Open console</strong> submenu. Select an existing session
+by name, type and ID. To create a session, select <strong>New console</strong>,
+select the type and enter an optional friendly name. Confirm creation.
+If the Wizard shows <strong>Waiting for browser connection</strong>, open the
+console link in a browser. Wait for the profile check to finish.</p>
+<p>Use <strong>Manage</strong> &gt; <strong>Rename console…</strong> to change the friendly name. Clear the name
+to show the server name. In interactive mode, check the pane title
+before you submit a command. The Wizard sends it to that session only.</p>
+<p>Select <strong>Make script</strong> to review the commands from the current session.
+Select the commands to keep. Edit the preview and save it to the library.</p>
+</section>
+<section id="DesktopGuide-history-and-termination">
+<h4>History and termination</h4>
+<p>Expand or collapse each <strong>History — Read only</strong> section separately.
+You can search, select and copy recorded text. Only the <strong>Live</strong>
+session accepts input. After recovery, the new session uses the app
+profile. Previous variables, processes and transactions are lost.</p>
+<p>To end the remote session, select <strong>Manage</strong> &gt; <strong>Terminate console…</strong>. Check the
+target, name, type and ID. Termination can interrupt a command.
+Select <strong>Cancel</strong> to leave the session active. If you confirm termination,
+the recorded output remains available.</p>
+</section>
+</section>
+<section id="DesktopGuide-statistics-tasks-and-logs">
+<h3>Statistics, tasks and logs</h3>
+<dl class="simple">
+<dt><strong>Statistics and management</strong></dt>
+<dd><p>Check account CPU usage, the daily limit and the next reset time.
+Check disk usage and quota when available. <strong>Unavailable</strong> means
+the API did not supply a value.</p>
+</dd>
+<dt><strong>Scheduled tasks</strong></dt>
+<dd><p>Review the command, schedule and status of each task. Edit, enable
+or disable a task. Before you confirm deletion, check the task ID
+and command. The Wizard refreshes the list after a change.</p>
+</dd>
+<dt><strong>Log analyser</strong></dt>
+<dd><p>Select the app and a local directory for the downloaded logs.
+Filter the findings by severity, time or file. Select a finding
+to see the source line and traceback. If analysis is incomplete,
+check the download and parsing errors before you assess the results.</p>
+</dd>
+</dl>
+</section>
+<section id="DesktopGuide-context-sensitive-help">
+<h3>Context-sensitive help</h3>
+<p>Point to a control for a short description. Press <strong>F1</strong> for help
+with the focused control. Use <strong>What's this?</strong> to select a control
+that cannot receive focus. Help for a disabled action explains how
+to enable it.</p>
+</section>
+</section>
+</article><a href="WizardHelp.html">Full help</a></body></html>

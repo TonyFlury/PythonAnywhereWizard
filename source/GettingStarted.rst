@@ -4,8 +4,8 @@ Getting Started
 Create the configuration file
 -----------------------------
 
-The current command-line application reads one INI file. By default,
-it looks for ``pyAnyWizard.cfg`` in the directory where you start the
+The desktop reads each .cfg file in the configuration directory. By default,
+it also looks for ``pyAnyWizard.cfg`` in the directory where you start the
 application. To use a different file, specify its path with ``--config``
 or ``-c``.
 
@@ -43,45 +43,28 @@ The ``[PythonAnywhere]`` section must contain all three settings.
    the API path and the final slash. See the
    `PythonAnywhere API guide <https://help.pythonanywhere.com/pages/API>`_.
 
-The ``[GitHub]`` section must be present. Leave it empty. The current
-application checks the section name but does not read any GitHub settings.
+The ``[GitHub]`` section must be present. You can leave it empty. The current
+application reads the optional repository name for the installation view.
 
-Optional console selection
+Optional application names
 --------------------------
 
-To select consoles by app name, add this line to ``[PythonAnywhere]``
+To list web apps before the server responds, add this line to ``[PythonAnywhere]``
 before the ``[GitHub]`` section.
 
 .. code-block:: ini
 
    apps = LiveTest, Staging
 
-Separate names with commas. The application removes spaces around each
-name. It looks for each name anywhere in the console name. The search
-is case-sensitive. For example, ``LiveTest`` matches ``LiveTest Bash``.
-This setting does not filter the list of web apps.
-
-To search console names directly, omit ``apps``. Do not leave the value
-empty or add a final comma. An empty name matches every console.
+Separate names with commas. The Wizard also lists the app domains
+that the API returns.
 
 Start the application
 ---------------------
 
-.. warning::
-
-   The current prototype lists web apps and console matches. It then
-   tries to send ``pwd`` and ``ls`` to a console. It can continue after
-   a failed connection check.
-
-The prototype uses the fixed search text ``LiveTest``. If you specify
-``apps``, the prototype looks for this text in the matched app names.
-Otherwise, it looks for this text in the console names. Make sure that
-exactly one match identifies the intended Bash console. Multiple matches
-cause an error. With no match, the prototype still attempts to send
-commands with ``None`` as the console ID.
-
-For example, run this command from the project root to use a file
-outside the project directory.
+Install the packages from requirements.txt. Start the desktop from
+the project directory. Add ``--offline`` to skip network requests.
+See :doc:`DesktopGuide` for the setup windows.
 
 .. code-block:: console
 
@@ -127,13 +110,13 @@ repository name separated by a slash.
    repository = acme/customer-portal
 
 All apps in this installation use this repository for release selection.
-The operator selects a release for each deployment. See :doc:`PythonScripts`
-for an example. The current command-line application ignores this setting.
+The operator selects a release for each deployment. See :doc:`ScriptInputs`
+for an example.
 
 App profiles (proposed)
 -----------------------
 
-The current command-line application does not read app profiles.
+The desktop saves profiles in profiles.json. It does not import the INI sections below.
 This example shows the proposed settings for two apps on one
 installation. Each section name identifies the installation, app
 and profile, in that order.

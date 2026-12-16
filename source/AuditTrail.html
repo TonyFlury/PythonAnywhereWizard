@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Audit trail interface</title>
+<style>
+body{font:17px/1.55 system-ui;color:#192f41;margin:2rem auto;max-width:64rem;padding:0 1rem}
+a,h2{color:#096b66}nav{display:grid;gap:.5rem}article{margin:3rem 0;border-top:2px solid #096b66}
+img{max-width:100%;height:auto}figure{margin:1rem 0}figcaption{font-style:italic}
+pre{overflow:auto;padding:1rem;background:#f2f5f8}td,th{border:1px solid #cbd6de;padding:.5rem}
+table{border-collapse:collapse;display:block;overflow:auto}code{overflow-wrap:anywhere}
+</style><body>
+<a href="WizardHelp.html">Full help</a><article><section id="AuditTrail-audit-trail-interface">
+<h2>Audit trail interface</h2>
+<p>This proposal defines the Python interface for the SQLite audit trail.
+The desktop UI and the script engine use one public class, <span class="docutils literal">AuditTrail</span>.
+A private class, <span class="docutils literal">_SchemaManager</span>, checks the database before the
+application restores windows or accepts commands.</p>
+<p>The first release uses a private SQLite database for one user on one
+computer. A future release can add a service for users on different
+computers and operating systems. Keep the public interface independent
+of SQLite so that callers can use it with either storage method.
+The service design and hosting location remain open decisions.</p>
+<section id="AuditTrail-example">
+<h3>Example</h3>
+<p>The operator has confirmed the run in this example. Each write returns
+only after the database commits the change. Send the remote command only
+after the Wizard records it. The example shows a successful response.
+The engine supplies the source bytes in <span class="docutils literal">main_source</span> and <span class="docutils literal">child_source</span>.</p>
+<pre class="code python literal-block"><code>from hashlib import sha256
+
+with AuditTrail.open(path) as audit:
+    run = audit.start_run(
+        installation=&quot;production&quot;, app=&quot;portal&quot;, script=&quot;upgrade.paw&quot;,
+        script_sha256=sha256(main_source).hexdigest(),
+        username=&quot;Tony&quot;, reason=&quot;Scheduled upgrade&quot;,
+        parameters={&quot;release&quot;: &quot;v2.4.1&quot;},
+    )
+    child = audit.add_entry(
+        run, &quot;subscript&quot;, &quot;checks.paw&quot;,
+        script_sha256=sha256(child_source).hexdigest(),
+    )
+    command = audit.add_entry(child, &quot;command&quot;, &quot;python manage.py check&quot;,
+                              console_id=&quot;42&quot;, line=7)
+    audit.append_output(command, b&quot;System check passed.\r\n&quot;)
+    audit.log(child, &quot;Application checks complete.&quot;)
+    audit.finish(command, &quot;success&quot;, return_code=0, code_source=&quot;console&quot;)
+    audit.finish(child, &quot;success&quot;)
+    audit.finish(run, &quot;success&quot;)</code></pre>
+<p>The audit window loads one level at a time. Use the entry ID to restore
+expanded nodes after a restart. Opening the same script twice creates
+two separate entries.</p>
+<pre class="code python literal-block"><code>with AuditTrail.open(path) as audit:
+    for root in audit.roots(installation=&quot;production&quot;, app=&quot;portal&quot;):
+        for entry in audit.children(root.id):
+            print(entry.id, entry.kind, entry.label)
+
+    for event in audit.read_log(run, recursive=True):
+        print(event.sequence, event.entry_id, event.data)</code></pre>
+</section>
+<section id="AuditTrail-public-class">
+<h3>Public class</h3>
+<p>The following signatures use Python 3.11 notation. They describe the
+contract. They do not implement the database. The application owns the
+open instance. A window must not close the shared instance.</p>
+<pre class="code python literal-block"><code>class AuditTrail:
+    &quot;&quot;&quot;Record and read the execution history of the Wizard.&quot;&quot;&quot;
+
+    &#64;classmethod
+    def open(cls, path: Path) -&gt; Self:
+        &quot;&quot;&quot;Create or check the database and return a ready audit trail.&quot;&quot;&quot;
+
+    def start_run(self, *, installation: str, app: str, script: str,
+                  script_sha256: str,
+                  username: str, reason: str, parameters: Mapping[str, str],
+                  profile: str | None = None) -&gt; int:
+        &quot;&quot;&quot;Save the confirmed run details and return the root ID.&quot;&quot;&quot;
+
+    def start_session(self, *, installation: str, app: str, username: str,
+                      console_id: str, name: str) -&gt; int:
+        &quot;&quot;&quot;Record an interactive session and return the root ID.&quot;&quot;&quot;
+
+    def add_entry(self, parent_id: int, kind: str, label: str, *,
+                  script_sha256: str | None = None,
+                  console_id: str | None = None, line: int | None = None,
+                  details: Mapping[str, str] | None = None) -&gt; int:
+        &quot;&quot;&quot;Add a child to an active entry and return the new ID.&quot;&quot;&quot;
+
+    def log(self, entry_id: int, message: str, *, level: str = &quot;info&quot;) -&gt; int:
+        &quot;&quot;&quot;Append a message to the entry and return its sequence number.&quot;&quot;&quot;
+
+    def append_output(self, entry_id: int, data: bytes) -&gt; int:
+        &quot;&quot;&quot;Save terminal bytes in arrival order and return the sequence number.&quot;&quot;&quot;
+
+    def finish(self, entry_id: int, status: str, *,
+               return_code: int | None = None, code_source: str | None = None,
+               diagnostic: str | None = None) -&gt; None:
+        &quot;&quot;&quot;Record the outcome and end time. Reject a second completion.&quot;&quot;&quot;
+
+    def get_entry(self, entry_id: int) -&gt; AuditEntry:
+        &quot;&quot;&quot;Return one entry without its children or output.&quot;&quot;&quot;
+
+    def roots(self, *, installation: str | None = None,
+              app: str | None = None) -&gt; Iterator[AuditEntry]:
+        &quot;&quot;&quot;Yield matching runs and interactive sessions, newest first.&quot;&quot;&quot;
+
+    def children(self, entry_id: int) -&gt; Iterator[AuditEntry]:
+        &quot;&quot;&quot;Yield immediate children in execution order.&quot;&quot;&quot;
+
+    def read_log(self, entry_id: int, *, recursive: bool = False,
+                 after: int = 0) -&gt; Iterator[AuditEvent]:
+        &quot;&quot;&quot;Yield later events in order. Optionally include descendants.&quot;&quot;&quot;
+
+    def close(self) -&gt; None:
+        &quot;&quot;&quot;Release database resources. Leave remote sessions unchanged.&quot;&quot;&quot;
+
+    def __enter__(self) -&gt; Self:
+        &quot;&quot;&quot;Return this open audit trail.&quot;&quot;&quot;
+
+    def __exit__(self, exc_type, exc_value, traceback) -&gt; None:
+        &quot;&quot;&quot;Close the audit trail and propagate any exception.&quot;&quot;&quot;</code></pre>
+</section>
+<section id="AuditTrail-entries-and-events">
+<h3>Entries and events</h3>
+<p>Use two immutable record types. The database assigns permanent integer
+entry IDs. An event has a separate sequence number that increases across
+the database. Use this number to order events with the same timestamp.</p>
+<dl class="simple">
+<dt><span class="docutils literal">AuditEntry</span></dt>
+<dd><p>Fields are <span class="docutils literal">id</span>, <span class="docutils literal">parent_id</span>, <span class="docutils literal">kind</span>, <span class="docutils literal">label</span>, <span class="docutils literal">installation</span>,
+<span class="docutils literal">app</span>, <span class="docutils literal">profile</span>, <span class="docutils literal">username</span>, <span class="docutils literal">reason</span>, <span class="docutils literal">parameters</span>, <span class="docutils literal">details</span>,
+<span class="docutils literal">script_sha256</span>, <span class="docutils literal">console_id</span>, <span class="docutils literal">line</span>, <span class="docutils literal">started_at</span>, <span class="docutils literal">ended_at</span>, <span class="docutils literal">duration_ms</span>,
+<span class="docutils literal">status</span>, <span class="docutils literal">return_code</span>, <span class="docutils literal">code_source</span> and <span class="docutils literal">diagnostic</span>.
+Use UTC timestamps. A root has no parent. Children inherit the run
+context. Keep a snapshot of the confirmed repository, tag and commit
+in the run parameters. Store subscript arguments in the child details.</p>
+</dd>
+<dt><span class="docutils literal">AuditEvent</span></dt>
+<dd><p>Fields are <span class="docutils literal">sequence</span>, <span class="docutils literal">entry_id</span>, <span class="docutils literal">time</span>, <span class="docutils literal">kind</span>, <span class="docutils literal">level</span> and
+<span class="docutils literal">data</span>. A message contains text. Terminal output contains bytes.
+The start and finish events identify the operation and its outcome.
+Record these events in the same transaction as the entry change.</p>
+</dd>
+</dl>
+<p>A run or an interactive session is a root. Use child entries for
+subscripts, commands, uploads, reloads and error handlers. A command
+has one parent even when a script uses an interactive console. Use
+the console ID to identify the source session. Keep individual messages
+and output chunks out of the navigation tree.</p>
+<p>By default, <span class="docutils literal">read_log</span> returns only the selected entry's events.
+Use <span class="docutils literal">recursive=True</span> for the complete history of a run. Each call
+reads up to the last committed sequence at the start of the query.
+For live updates, pass the last sequence received as <span class="docutils literal">after</span>.
+Exclude that sequence from the next result. Read in bounded batches.
+Do not hold a transaction open while the UI waits for more output.</p>
+</section>
+<section id="AuditTrail-script-identity">
+<h3>Script identity</h3>
+<p>Store <span class="docutils literal">script_sha256</span> on each run and each subscript entry before
+execution. Require 64 lowercase hexadecimal digits for these entries.
+Raise <span class="docutils literal">ValueError</span> for an invalid digest. Each call has its own entry,
+even when repeated calls have the same digest. Other entry types use
+<span class="docutils literal">None</span>.</p>
+<p>Show the full digest in the audit details. During a database upgrade,
+leave the field null for old entries that have no recorded digest.
+Show <strong>Unavailable</strong> for these entries. A later file can contain
+different source code.</p>
+</section>
+<section id="AuditTrail-write-rules-and-failures">
+<h3>Write rules and failures</h3>
+<ul class="simple">
+<li><p>Start each entry with status <span class="docutils literal">running</span>. Finish with <span class="docutils literal">success</span>,
+<span class="docutils literal">failed</span>, <span class="docutils literal">cancelled</span> or <span class="docutils literal">unknown</span>. Use <span class="docutils literal">unknown</span> for lost output
+or a command with no verified outcome. Never repeat a remote command
+to repair an audit record.</p></li>
+<li><p>Reject a blank manual reason, an invalid status or an invalid parent
+with <span class="docutils literal">ValueError</span>. Raise <span class="docutils literal">KeyError</span> for an unknown entry ID.
+Reject writes to a finished entry. Finish all children before the parent.</p></li>
+<li><p>Mask secrets before storage. Apply this rule to parameters, commands,
+diagnostics and output. Keep terminal control bytes where possible.
+Mark any redactions in the recording.</p></li>
+<li><p>Raise <span class="docutils literal">AuditWriteError</span> if a write fails. Stop further remote actions
+and report any output that could not be saved. Never hold a write
+transaction open during a network request.</p></li>
+<li><p>Run database operations on a dedicated worker thread. Create and use
+the SQLite connection on that thread. Return records to the UI.
+Keep database connections and SQL private.</p></li>
+</ul>
+</section>
+<section id="AuditTrail-startup-and-schema-upgrades">
+<h3>Startup and schema upgrades</h3>
+<p>Only <span class="docutils literal">AuditTrail.open(path)</span> calls <span class="docutils literal">_SchemaManager.prepare()</span>. This
+operation returns the previous version, current version and optional
+backup path for the startup log. Use a fixed SQLite <span class="docutils literal">application_id</span>
+to identify this database. Use <span class="docutils literal">user_version</span> for its schema version.
+The application release number is independent of the schema version.</p>
+<table>
+<caption>Startup decisions</caption>
+<colgroup>
+<col style="width: 35.0%" />
+<col style="width: 65.0%" />
+</colgroup>
+<thead>
+<tr><th class="head"><p>Database state</p></th>
+<th class="head"><p>Action</p></th>
+</tr>
+</thead>
+<tbody>
+<tr><td><p>First use with a new path</p></td>
+<td><p>Create the current schema and set both identifiers in one transaction.</p></td>
+</tr>
+<tr><td><p>Expected database missing</p></td>
+<td><p>Report the missing file. Offer recovery before creating an empty history.</p></td>
+</tr>
+<tr><td><p>Current version</p></td>
+<td><p>Verify the required tables, columns and indexes. Open without migration.</p></td>
+</tr>
+<tr><td><p>Known older version</p></td>
+<td><p>Verify the old schema. Back it up and apply the complete upgrade chain.</p></td>
+</tr>
+<tr><td><p>No version or no application ID</p></td>
+<td><p>Upgrade only a recognised legacy schema. Reject an unknown file.</p></td>
+</tr>
+<tr><td><p>Newer version, foreign database or corrupt file</p></td>
+<td><p>Stop startup for this database. Preserve the file and report the cause.</p></td>
+</tr>
+</tbody>
+</table>
+<p>Keep one ordered migration for each supported transition, for example
+<span class="docutils literal">1 → 2</span> and <span class="docutils literal">2 → 3</span>. A migration accepts a SQLite connection.
+It must not commit, close the connection or execute remote commands.
+The schema manager owns the transaction.</p>
+<ol class="arabic simple">
+<li><p>Obtain exclusive access for the upgrade. If another Wizard instance
+uses the file, report the conflict. Recheck the version under the lock.</p></li>
+<li><p>Verify that all necessary migrations exist before changing any data.</p></li>
+<li><p>Use the SQLite backup API to make a separate backup. Verify the backup
+before the first change. Stop if the backup fails.</p></li>
+<li><p>Enable foreign key checks before the transaction. Use <span class="docutils literal">BEGIN IMMEDIATE</span>.
+Apply the migrations in order. Update <span class="docutils literal">user_version</span> after each step
+in the same transaction. Preserve all entry IDs and event sequences.</p></li>
+<li><p>Check the final schema, <span class="docutils literal">integrity_check</span> and <span class="docutils literal">foreign_key_check</span>.
+Commit only if all checks pass. Retain the backup.</p></li>
+<li><p>On failure, roll back the entire chain. Raise <span class="docutils literal">AuditUpgradeError</span>
+with the database path, failed step and backup path if available.
+Keep the original file and the backup. Do not enable script execution
+or console input until the audit trail is ready.</p></li>
+</ol>
+<p>Verify migration from every supported version. Test a failure in the
+middle of a chain, a failed backup, a locked file, an unknown legacy
+file and a newer database. Open an upgraded database a second time.
+Verify that no migration runs again and that the same tree and output
+remain available.</p>
+</section>
+<section id="AuditTrail-references">
+<h3>References</h3>
+<p>See the SQLite documentation for
+<a class="reference external" href="https://www.sqlite.org/pragma.html">database identifiers and checks</a>
+and <a class="reference external" href="https://www.sqlite.org/lang_transaction.html">transactions</a>.
+See the Python documentation for the
+<a class="reference external" href="https://docs.python.org/3/library/sqlite3.html#sqlite3.Connection.backup">SQLite backup API</a>.</p>
+</section>
+</section>
+</article><a href="WizardHelp.html">Full help</a></body></html>

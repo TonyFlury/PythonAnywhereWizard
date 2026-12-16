@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Open a console and send commands</title>
+<style>
+body{font:17px/1.55 system-ui;color:#192f41;margin:2rem auto;max-width:64rem;padding:0 1rem}
+a,h2{color:#096b66}nav{display:grid;gap:.5rem}article{margin:3rem 0;border-top:2px solid #096b66}
+img{max-width:100%;height:auto}figure{margin:1rem 0}figcaption{font-style:italic}
+pre{overflow:auto;padding:1rem;background:#f2f5f8}td,th{border:1px solid #cbd6de;padding:.5rem}
+table{border-collapse:collapse;display:block;overflow:auto}code{overflow-wrap:anywhere}
+</style><body>
+<a href="WizardHelp.html">Full help</a> · <a href="#topics">Script topics</a><article><section id="PythonScripts-open-a-console-and-send-commands">
+<h2>Open a console and send commands</h2>
+<p>Use <span class="docutils literal">Console()</span> to select a console. Use <span class="docutils literal">run()</span> to send a command.
+This script shows the working directory and the Python version.</p>
+<pre class="code python literal-block"><code>shell = Console(&quot;bash&quot;)
+shell.run(&quot;pwd&quot;)
+shell.run(&quot;python --version&quot;)</code></pre>
+<p>Both commands use the same Bash session. The Wizard waits for each
+command to finish. You can keep the console window closed.</p>
+<section id="PythonScripts-run-your-first-script">
+<h3>Run your first script</h3>
+<ol class="arabic simple">
+<li><p>Select <strong>Scripts</strong> &gt; <strong>Create script</strong>. Enter a name such as <span class="docutils literal">check.paw</span>.</p></li>
+<li><p>Copy the example into the editor. Select <strong>Check syntax</strong>. Correct
+any errors. Select <strong>Save script</strong>.</p></li>
+<li><p>Select <strong>Execute script</strong> in the app menu. Select the saved script.
+Check the target, enter a reason and confirm the run.</p></li>
+<li><p>Select a console if the Wizard asks. Open <strong>Audit trail</strong> for the app
+to see the commands and their output.</p></li>
+</ol>
+<p>Only run scripts from trusted sources. Commands use the permissions of
+the remote account.</p>
+<p>Use <span class="docutils literal">shell.run(command, check=True)</span> to send one command as a string.
+The next page explains how to check the result.</p>
+</section>
+<section id="PythonScripts-choose-a-console-type">
+<h3>Choose a console type</h3>
+<dl class="simple">
+<dt><span class="docutils literal">Console(kind, *, id=None)</span></dt>
+<dd><p>Return a handle for <span class="docutils literal">&quot;bash&quot;</span>, <span class="docutils literal">&quot;python&quot;</span>, <span class="docutils literal">&quot;django&quot;</span> or
+<span class="docutils literal">&quot;postgresql&quot;</span>. Use the confirmed installation, app and profile.
+An explicit ID selects an existing compatible console. Otherwise,
+select a session when the Wizard asks. You can create a Bash,
+Python or Django console during selection. Use an existing signed-in
+PostgreSQL console. The Wizard checks the profile and reuses the
+selected session. A failed check stops the command.</p>
+</dd>
+</dl>
+<p>For example, use a Python console to run Python code. Put the command
+inside the parentheses after <span class="docutils literal">run</span>.</p>
+<pre class="code python literal-block"><code>python = Console(&quot;python&quot;)
+python.run(&quot;print(2 + 3)&quot;)</code></pre>
+</section>
+<section id="PythonScripts-send-a-multiline-command">
+<h3>Send a multiline command</h3>
+<p>Use three quotation marks at each end. Keep the indentation that the
+remote interpreter requires. The Wizard sends the block as one command.</p>
+<pre class="code python literal-block"><code>python = Console(&quot;python&quot;)
+python.run(&quot;&quot;&quot;for number in range(3):
+    print(number)
+&quot;&quot;&quot;)</code></pre>
+<p>The Python console prints 0, 1 and 2 on separate lines. The next page
+shows how to use output in your script.</p>
+</section>
+</section>
+</article><nav><a href="ScriptResults.html">Next — Use command output</a></nav><h2 id="topics">Script topics</h2><nav aria-label="Script topics"><a href="PythonScripts.html">Open a console and send commands</a><a href="ScriptResults.html">Use command output</a><a href="ScriptGlobals.html">Use global values</a><a href="ScriptControl.html">Use conditions and loops</a><a href="ScriptCalls.html">Call a subscript</a><a href="ScriptInputs.html">Ask for input</a><a href="ScriptCommands.html">Stop a script and use other commands</a><a href="ScriptReference.html">Script syntax reference</a></nav></body></html>

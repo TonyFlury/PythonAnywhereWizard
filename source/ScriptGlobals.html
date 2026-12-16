@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Use global values</title>
+<style>
+body{font:17px/1.55 system-ui;color:#192f41;margin:2rem auto;max-width:64rem;padding:0 1rem}
+a,h2{color:#096b66}nav{display:grid;gap:.5rem}article{margin:3rem 0;border-top:2px solid #096b66}
+img{max-width:100%;height:auto}figure{margin:1rem 0}figcaption{font-style:italic}
+pre{overflow:auto;padding:1rem;background:#f2f5f8}td,th{border:1px solid #cbd6de;padding:.5rem}
+table{border-collapse:collapse;display:block;overflow:auto}code{overflow-wrap:anywhere}
+</style><body>
+<a href="WizardHelp.html">Full help</a> · <a href="#topics">Script topics</a><article><section id="ScriptGlobals-use-global-values">
+<h2>Use global values</h2>
+<p>The Wizard supplies five read-only values. Each subscript uses the same values.</p>
+<ul class="simple">
+<li><p><span class="docutils literal">installation</span> is the name of the selected installation.</p></li>
+<li><p><span class="docutils literal">app</span> is the name of the selected web app.</p></li>
+<li><p><span class="docutils literal">profile</span> is the selected app profile.</p></li>
+<li><p><span class="docutils literal">today</span> gives the local date and time at the start of the run.</p></li>
+<li><p><span class="docutils literal">utc</span> gives the same instant in UTC.</p></li>
+</ul>
+<pre class="code python literal-block"><code>log(f&quot;Check {installation}/{app} with profile {profile}&quot;)
+log(f&quot;Local date {today.date.locale}&quot;)
+log(f&quot;Start time {utc.datetime.iso}&quot;)</code></pre>
+<p>A change to the selection in the main window does not change these values.</p>
+<section id="ScriptGlobals-local-time-and-utc">
+<h3>Local time and UTC</h3>
+<p>The Wizard reads the clock once when you start a run. <strong>today</strong> gives
+the local date and time on the computer that runs the Wizard. <strong>utc</strong>
+gives the same instant in UTC. Both values are read-only. Each subscript
+uses the same instant, even if the date changes during the run.</p>
+<p>Each clock has three components. Use <strong>date</strong> for the calendar date,
+<strong>time</strong> for the time of day or <strong>datetime</strong> for both. Select <strong>iso</strong>,
+<strong>locale</strong> or <strong>abbrev</strong> to get a string.</p>
+<p>The table shows a UK English example for 15 December 2026. The local
+offset on that date in London is zero.</p>
+<table>
+<thead>
+<tr><th class="head"><p>Expression</p></th>
+<th class="head"><p>Result</p></th>
+</tr>
+</thead>
+<tbody>
+<tr><td><p><span class="docutils literal">today.date.iso</span></p></td>
+<td><p>2026-12-15</p></td>
+</tr>
+<tr><td><p><span class="docutils literal">today.date.locale</span></p></td>
+<td><p>Tuesday, 15th December 2026</p></td>
+</tr>
+<tr><td><p><span class="docutils literal">today.date.abbrev</span></p></td>
+<td><p>Tue, 15th Dec 2026</p></td>
+</tr>
+<tr><td><p><span class="docutils literal">today.time.iso</span></p></td>
+<td><p>14:05:09.123456+00:00</p></td>
+</tr>
+<tr><td><p><span class="docutils literal">today.time.locale</span></p></td>
+<td><p>14:05:09.123456</p></td>
+</tr>
+<tr><td><p><span class="docutils literal">today.time.abbrev</span></p></td>
+<td><p>14:05:09</p></td>
+</tr>
+<tr><td><p><span class="docutils literal">utc.datetime.iso</span></p></td>
+<td><p>2026-12-15T14:05:09.123456+00:00</p></td>
+</tr>
+<tr><td><p><span class="docutils literal">utc.datetime.locale</span></p></td>
+<td><p>Tuesday, 15th December 2026 14:05:09.123456</p></td>
+</tr>
+<tr><td><p><span class="docutils literal">utc.datetime.abbrev</span></p></td>
+<td><p>Tue, 15th Dec 2026 14:05:09</p></td>
+</tr>
+</tbody>
+</table>
+<p>ISO times include the offset. They omit a zero fraction. The full
+local format includes six fractional digits. The abbreviated format
+uses whole seconds. The computer's regional settings determine the
+language and date order for both clocks.</p>
+</section>
+</section>
+</article><nav><a href="ScriptResults.html">Previous — Use command output</a><a href="ScriptControl.html">Next — Use conditions and loops</a></nav><h2 id="topics">Script topics</h2><nav aria-label="Script topics"><a href="PythonScripts.html">Open a console and send commands</a><a href="ScriptResults.html">Use command output</a><a href="ScriptGlobals.html">Use global values</a><a href="ScriptControl.html">Use conditions and loops</a><a href="ScriptCalls.html">Call a subscript</a><a href="ScriptInputs.html">Ask for input</a><a href="ScriptCommands.html">Stop a script and use other commands</a><a href="ScriptReference.html">Script syntax reference</a></nav></body></html>

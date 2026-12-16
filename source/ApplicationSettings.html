@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Application settings and storage</title>
+<style>
+body{font:17px/1.55 system-ui;color:#192f41;margin:2rem auto;max-width:64rem;padding:0 1rem}
+a,h2{color:#096b66}nav{display:grid;gap:.5rem}article{margin:3rem 0;border-top:2px solid #096b66}
+img{max-width:100%;height:auto}figure{margin:1rem 0}figcaption{font-style:italic}
+pre{overflow:auto;padding:1rem;background:#f2f5f8}td,th{border:1px solid #cbd6de;padding:.5rem}
+table{border-collapse:collapse;display:block;overflow:auto}code{overflow-wrap:anywhere}
+</style><body>
+<a href="WizardHelp.html">Full help</a><article><section id="ApplicationSettings-application-settings-and-storage">
+<h2>Application settings and storage</h2>
+<p>This proposal separates the Wizard's storage settings from installation
+and app settings. The user selects two directories.
+The configuration directory contains installation and app definitions.
+The database directory contains the SQLite audit database and its
+associated files.</p>
+<p>The first release supports one user on one computer. Keep both directories
+private and local. Do not use a network share or a synchronised folder
+for the live database.</p>
+<section id="ApplicationSettings-first-start">
+<h3>First start</h3>
+<p>Show the storage dialog before the Wizard opens a database or restores
+the workspace.</p>
+<ol class="arabic simple">
+<li><p>Show separate rows for <strong>Configuration files</strong> and <strong>SQLite databases</strong>.</p></li>
+<li><p>Show the full default path for each directory. Provide a <strong>Browse</strong>
+button for each row so the user can choose another private local path.</p></li>
+<li><p>Check access with the current user's permissions. Check that the Wizard
+can read and save configuration files. Check that it can open the
+database and create its journal and backup files.</p></li>
+<li><p>If a check fails, identify the directory and explain the error.
+Let the user choose another directory. Do not request elevated privileges.</p></li>
+<li><p>Save the choices in a small, private settings record at a fixed location.
+Use Qt user settings for this record. Keep it outside both selected
+directories so that the Wizard can find them at the next start.</p></li>
+<li><p>Open the selected database through the <a class="reference external" href="AuditTrail.html">Audit trail interface</a> interface.
+Restore the workspace only after the database checks succeed.</p></li>
+</ol>
+<p>If the user cancels, stop setup without saving incomplete settings.
+If a saved directory becomes unavailable, offer to locate it again.
+Do not silently replace a missing database with an empty one.</p>
+</section>
+<section id="ApplicationSettings-suggested-directories">
+<h3>Suggested directories</h3>
+<p>Use the operating system to resolve the paths. The examples below show
+the defaults for Ubuntu and Windows.</p>
+<table>
+<thead>
+<tr><th class="head"><p>Platform</p></th>
+<th class="head"><p>Configuration files</p></th>
+<th class="head"><p>SQLite databases</p></th>
+</tr>
+</thead>
+<tbody>
+<tr><td><p>Ubuntu</p></td>
+<td><p><span class="docutils literal"><span class="pre">~/.config/PyAnyWizard/</span></span></p></td>
+<td><p><span class="docutils literal"><span class="pre">~/.local/share/PyAnyWizard/</span></span></p></td>
+</tr>
+<tr><td><p>Windows</p></td>
+<td><p><span class="docutils literal"><span class="pre">%LOCALAPPDATA%\\PyAnyWizard\\Config</span></span></p></td>
+<td><p><span class="docutils literal"><span class="pre">%LOCALAPPDATA%\\PyAnyWizard\\Data</span></span></p></td>
+</tr>
+</tbody>
+</table>
+<p>On Ubuntu, use <span class="docutils literal">XDG_CONFIG_HOME</span> and <span class="docutils literal">XDG_DATA_HOME</span> when set to valid
+absolute paths. On Windows, use the local application data folder.</p>
+<p>Keep API tokens, GitHub credentials and workspace layouts private.
+Record the operator separately from the PythonAnywhere account.</p>
+</section>
+<section id="ApplicationSettings-transfer-a-database-to-another-computer">
+<h3>Transfer a database to another computer</h3>
+<p>SQLite uses the same file format on Ubuntu and Windows. Use the SQLite
+backup API to create a consistent copy. Transfer the completed backup.
+Do not copy only the main file while the database is open. The write-ahead
+log can contain committed changes.</p>
+<p>On the destination computer, select the directory that contains the copy.
+Check the database identity, schema version and integrity before use.
+Review local paths in the app profiles. A path on Ubuntu can be invalid
+on Windows. Keep the original path in historical audit records.</p>
+<p>See the <a class="reference external" href="https://specifications.freedesktop.org/basedir/latest/">XDG directory specification</a>,
+<a class="reference external" href="https://learn.microsoft.com/en-us/windows/win32/shell/knownfolderid">Windows known folders</a>,
+<a class="reference external" href="https://www.sqlite.org/onefile.html">SQLite file portability</a> and
+<a class="reference external" href="https://www.sqlite.org/backup.html">SQLite backup API</a>.</p>
+</section>
+</section>
+</article><a href="WizardHelp.html">Full help</a></body></html>

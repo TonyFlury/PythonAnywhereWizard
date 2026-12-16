@@ -1,0 +1,59 @@
+<component name="InspectionProjectProfileManager">
+  <profile version="1.0">
+    <option name="myName" value="Project Default" />
+    <inspection_tool class="HtmlUnknownAttribute" enabled="true" level="WARNING" enabled_by_default="true">
+      <option name="myValues">
+        <value>
+          <list size="10">
+            <item index="0" class="java.lang.String" itemvalue="tp-pair" />
+            <item index="1" class="java.lang.String" itemvalue="tp-fragment" />
+            <item index="2" class="java.lang.String" itemvalue="tp_row_id" />
+            <item index="3" class="java.lang.String" itemvalue="tp_action" />
+            <item index="4" class="java.lang.String" itemvalue="action" />
+            <item index="5" class="java.lang.String" itemvalue="label" />
+            <item index="6" class="java.lang.String" itemvalue="item_id" />
+            <item index="7" class="java.lang.String" itemvalue="tp_fragment" />
+            <item index="8" class="java.lang.String" itemvalue="remaining_debit" />
+            <item index="9" class="java.lang.String" itemvalue="item" />
+          </list>
+        </value>
+      </option>
+      <option name="myCustomValuesEnabled" value="true" />
+    </inspection_tool>
+    <inspection_tool class="PyStringConversionWithoutDunderMethodInspection" enabled="true" level="WEAK WARNING" enabled_by_default="true">
+      <option name="ignoredTypes">
+        <list>
+          <option value="types.NoneType" />
+          <option value="_io.TextIOWrapper" />
+          <option value="str" />
+          <option value="int" />
+          <option value="float" />
+          <option value="complex" />
+          <option value="set" />
+          <option value="frozenset" />
+          <option value="bytes" />
+          <option value="bytearray" />
+          <option value="memoryview" />
+          <option value="slice" />
+          <option value="list" />
+          <option value="dict" />
+          <option value="bool" />
+          <option value="range" />
+          <option value="tuple" />
+          <option value="pathlib.PurePath" />
+          <option value="uuid.UUID" />
+          <option value="decimal.Decimal" />
+          <option value="fractions.Fraction" />
+          <option value="django.utils.functional._StrPromise" />
+        </list>
+      </option>
+    </inspection_tool>
+    <inspection_tool class="PyUnresolvedReferencesInspection" enabled="true" level="WARNING" enabled_by_default="true">
+      <option name="ignoredIdentifiers">
+        <list>
+          <option value="os.stat.*" />
+        </list>
+      </option>
+    </inspection_tool>
+  </profile>
+</component>

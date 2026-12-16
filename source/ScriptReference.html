@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Script syntax reference</title>
+<style>
+body{font:17px/1.55 system-ui;color:#192f41;margin:2rem auto;max-width:64rem;padding:0 1rem}
+a,h2{color:#096b66}nav{display:grid;gap:.5rem}article{margin:3rem 0;border-top:2px solid #096b66}
+img{max-width:100%;height:auto}figure{margin:1rem 0}figcaption{font-style:italic}
+pre{overflow:auto;padding:1rem;background:#f2f5f8}td,th{border:1px solid #cbd6de;padding:.5rem}
+table{border-collapse:collapse;display:block;overflow:auto}code{overflow-wrap:anywhere}
+</style><body>
+<a href="WizardHelp.html">Full help</a> · <a href="#topics">Script topics</a><article><section id="ScriptReference-script-syntax-reference">
+<h2>Script syntax reference</h2>
+<p>Use UTF-8 text. Use Python rules for indentation, comments, string
+literals, line continuation and source locations. The file extension
+<span class="docutils literal">.paw</span> identifies a Wizard script. The interpreter limits each run
+to 100000 statements and 32 active script levels.</p>
+<p>The following grammar defines the permitted statements. Braces indicate
+repetition. Square brackets indicate an optional part. The grammar uses
+Python tokens. Each simple statement ends with a newline.</p>
+<pre class="code text literal-block"><code>script     = statement { statement }
+statement  = simple NEWLINE | branch | loop | handler
+simple     = NAME &quot;=&quot; expression | call | &quot;break&quot; | &quot;continue&quot;
+           | &quot;pass&quot; | &quot;raise&quot;
+suite      = NEWLINE INDENT statement { statement } DEDENT
+branch     = &quot;if&quot; expression &quot;:&quot; suite
+             { &quot;elif&quot; expression &quot;:&quot; suite } [ &quot;else&quot; &quot;:&quot; suite ]
+loop       = &quot;for&quot; NAME &quot;in&quot; expression &quot;:&quot; suite
+handler    = &quot;try&quot; &quot;:&quot; suite
+             &quot;except&quot; &quot;WizardError&quot; [ &quot;as&quot; NAME ] &quot;:&quot; suite
+             [ &quot;finally&quot; &quot;:&quot; suite ]
+call       = function &quot;(&quot; [ arguments ] &quot;)&quot;
+function   = &quot;select_release&quot; | &quot;input&quot; | &quot;Console&quot; | &quot;require&quot; | &quot;call&quot; | &quot;log&quot;
+           | &quot;abort&quot; | &quot;upload&quot; | &quot;download&quot; | &quot;reload&quot;
+           | &quot;range&quot; | &quot;len&quot; | &quot;extract&quot; | &quot;capture&quot;
+           | expression &quot;.&quot; method
+method     = &quot;run&quot; | &quot;strip&quot; | &quot;splitlines&quot;</code></pre>
+<p>Use Python precedence and evaluation order. Permit only these expressions:</p>
+<ul class="simple">
+<li><p>Strings, integers, booleans, <span class="docutils literal">None</span>, variable names and calls.</p></li>
+<li><p>Lists, dictionaries with string keys, parentheses and single indexes.</p></li>
+<li><p>Use <span class="docutils literal">~==</span> to search and <span class="docutils literal">&#64;==</span> to match the entire text. Use <span class="docutils literal">!~=</span>
+and <span class="docutils literal">!&#64;=</span> to reverse the respective results. All four operators have
+the same precedence as <span class="docutils literal">==</span>. See <a class="reference external" href="ScriptControl.html">Use conditions and loops</a>.</p></li>
+<li><p>Boolean operations, comparisons, membership tests and integer addition
+and subtraction. Use Python truth values and short-circuit evaluation.</p></li>
+<li><p>Formatted strings with simple variable names or allowed attributes.
+Omit conversions and format specifications.</p></li>
+<li><p>The clock components and formats in <a class="reference external" href="ScriptGlobals.html">Use global values</a>.</p></li>
+<li><p>The release attributes <span class="docutils literal">repository</span>, <span class="docutils literal">tag</span> and <span class="docutils literal">commit</span>.</p></li>
+<li><p>The result attributes <span class="docutils literal">return_code</span>, <span class="docutils literal">error_status</span>, <span class="docutils literal">code_source</span>
+and <span class="docutils literal">console_id</span>.</p></li>
+</ul>
+<p>Use the arguments shown in each topic. Do not unpack
+arguments. Use <span class="docutils literal">strip()</span> and <span class="docutils literal">splitlines()</span> only on strings. Use
+<span class="docutils literal">len(value)</span> and <span class="docutils literal">range(stop)</span> with their Python meanings for Python
+values. Iterate over lists, strings, dictionary keys, finite ranges or
+the lines of a command result. Use <span class="docutils literal">break</span> and
+<span class="docutils literal">continue</span> only inside a loop. Use a bare <span class="docutils literal">raise</span> only in an exception
+handler to report the original failure again.</p>
+<p>The Wizard rejects other syntax, including imports, arbitrary attribute access,
+function definitions and unbounded loops. It checks the main script and all
+literal subscript paths before the first remote action. It reports the file,
+line and column of an error.</p>
+</section>
+</article><nav><a href="ScriptCommands.html">Previous — Stop a script and use other commands</a></nav><h2 id="topics">Script topics</h2><nav aria-label="Script topics"><a href="PythonScripts.html">Open a console and send commands</a><a href="ScriptResults.html">Use command output</a><a href="ScriptGlobals.html">Use global values</a><a href="ScriptControl.html">Use conditions and loops</a><a href="ScriptCalls.html">Call a subscript</a><a href="ScriptInputs.html">Ask for input</a><a href="ScriptCommands.html">Stop a script and use other commands</a><a href="ScriptReference.html">Script syntax reference</a></nav></body></html>

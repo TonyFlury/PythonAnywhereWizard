@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Use conditions and loops</title>
+<style>
+body{font:17px/1.55 system-ui;color:#192f41;margin:2rem auto;max-width:64rem;padding:0 1rem}
+a,h2{color:#096b66}nav{display:grid;gap:.5rem}article{margin:3rem 0;border-top:2px solid #096b66}
+img{max-width:100%;height:auto}figure{margin:1rem 0}figcaption{font-style:italic}
+pre{overflow:auto;padding:1rem;background:#f2f5f8}td,th{border:1px solid #cbd6de;padding:.5rem}
+table{border-collapse:collapse;display:block;overflow:auto}code{overflow-wrap:anywhere}
+</style><body>
+<a href="WizardHelp.html">Full help</a> · <a href="#topics">Script topics</a><article><section id="ScriptControl-use-conditions-and-loops">
+<h2>Use conditions and loops</h2>
+<section id="ScriptControl-choose-an-action">
+<h3>Choose an action</h3>
+<p>Use <span class="docutils literal">if</span> to test a condition. Use <span class="docutils literal">elif</span> for another test and <span class="docutils literal">else</span>
+for the remaining cases. Indent the steps for each case.</p>
+<pre class="code python literal-block"><code>shell = Console(&quot;bash&quot;)
+result = shell.run(&quot;test -f ready.txt&quot;, check=False)
+
+# The file test can fail without output. Check the source of the code first.
+if result.code_source != &quot;console&quot;:
+    log(&quot;The file status is unknown.&quot;)
+
+# Bash returns zero when the file exists.
+elif result.return_code == 0:
+    log(&quot;The file exists.&quot;)
+
+# A nonzero code cannot confirm that the file exists.
+else:
+    log(&quot;Check the file and its permissions.&quot;)</code></pre>
+<p>Use <span class="docutils literal">==</span> to compare values and <span class="docutils literal">=</span> to store a value. Combine tests
+with <span class="docutils literal">and</span>, <span class="docutils literal">or</span> and <span class="docutils literal">not</span>. Use <span class="docutils literal">in</span> to test for membership.</p>
+</section>
+<section id="ScriptControl-match-a-regular-expression">
+<h3>Match a regular expression</h3>
+<p>Put the value on the left and the regular expression string on the
+right. Use <span class="docutils literal">~</span> in the operator to search for a pattern anywhere in
+the text. Use <span class="docutils literal">&#64;</span> in the operator to check the complete text.</p>
+<table>
+<thead>
+<tr><th class="head"><p>Expression</p></th>
+<th class="head"><p>The result is <span class="docutils literal">True</span> when</p></th>
+</tr>
+</thead>
+<tbody>
+<tr><td><p><span class="docutils literal">item ~== pattern</span></p></td>
+<td><p>The pattern matches any part of the text.</p></td>
+</tr>
+<tr><td><p><span class="docutils literal">item !~= pattern</span></p></td>
+<td><p>The search finds no match.</p></td>
+</tr>
+<tr><td><p><span class="docutils literal">item &#64;== pattern</span></p></td>
+<td><p>The pattern matches the entire text.</p></td>
+</tr>
+<tr><td><p><span class="docutils literal">item !&#64;= pattern</span></p></td>
+<td><p>The pattern does not match the entire text.</p></td>
+</tr>
+</tbody>
+</table>
+<p>For example, <span class="docutils literal">&quot;app42&quot; ~== <span class="pre">r&quot;\d+&quot;</span></span> gives <span class="docutils literal">True</span> because the search
+finds <span class="docutils literal">42</span>. The test <span class="docutils literal">&quot;app42&quot; &#64;== <span class="pre">r&quot;\d+&quot;</span></span> gives <span class="docutils literal">False</span> because
+the text also contains letters. Use <span class="docutils literal">&quot;app42&quot; &#64;== r&quot;app\d+&quot;</span> to check
+the complete name.</p>
+<pre class="code python literal-block"><code>shell = Console(&quot;bash&quot;)
+version = shell.run(&quot;python --version&quot;)
+pattern = r&quot;^Python 3\.\d+&quot;
+
+# Stop the script if the command does not report Python 3.
+if version !~= pattern:
+    abort(&quot;Python 3 is required.&quot;)</code></pre>
+<p>Use a raw string such as <span class="docutils literal"><span class="pre">r&quot;\d+&quot;</span></span> to keep the backslash in the pattern.
+All four tests are case-sensitive by default.</p>
+<p>The Wizard searches the complete command result. To check the start of
+each line, use a pattern such as <span class="docutils literal"><span class="pre">r&quot;(?m)^ERROR:&quot;</span></span>. Use <span class="docutils literal"><span class="pre">(?i)</span></span> to ignore
+case. An invalid pattern raises <span class="docutils literal">WizardError</span> when the script evaluates
+the test. Use <span class="docutils literal">extract()</span> to get the matching text from a capture group.</p>
+</section>
+<section id="ScriptControl-read-one-line-at-a-time">
+<h3>Read one line at a time</h3>
+<p>The Wizard runs this loop once for each line of output. It sends
+only one command to the console.</p>
+<pre class="code python literal-block"><code>shell = Console(&quot;bash&quot;)
+files = shell.run(&quot;ls -1&quot;)
+
+# Record each file on a separate line in the audit trail.
+for filename in files:
+    log(filename)</code></pre>
+</section>
+<section id="ScriptControl-repeat-a-command">
+<h3>Repeat a command</h3>
+<p>Use a list to supply the values for a loop. This example uses the
+same Bash console for both commands.</p>
+<pre class="code python literal-block"><code>shell = Console(&quot;bash&quot;)
+
+# Check both tools so the audit trail contains both versions.
+for tool in [&quot;python&quot;, &quot;git&quot;]:
+    version = shell.run(f&quot;{tool} --version&quot;)
+    log(version)</code></pre>
+<p>Use <span class="docutils literal">range(3)</span> for the values 0, 1 and 2. A loop over a dictionary
+gives its keys. A loop over a string gives individual characters.
+Use <span class="docutils literal">continue</span> to skip the remaining steps for one item. Use
+<span class="docutils literal">break</span> to leave the loop. Wizard scripts do not support <span class="docutils literal">while</span>.</p>
+</section>
+</section>
+</article><nav><a href="ScriptGlobals.html">Previous — Use global values</a><a href="ScriptCalls.html">Next — Call a subscript</a></nav><h2 id="topics">Script topics</h2><nav aria-label="Script topics"><a href="PythonScripts.html">Open a console and send commands</a><a href="ScriptResults.html">Use command output</a><a href="ScriptGlobals.html">Use global values</a><a href="ScriptControl.html">Use conditions and loops</a><a href="ScriptCalls.html">Call a subscript</a><a href="ScriptInputs.html">Ask for input</a><a href="ScriptCommands.html">Stop a script and use other commands</a><a href="ScriptReference.html">Script syntax reference</a></nav></body></html>

@@ -1,0 +1,68 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Wizard console test</title>
+<link rel="stylesheet" href="xterm.css">
+<style>body {background:#101922; margin:14px}</style>
+<div id="console"></div>
+<script src="xterm.js"></script>
+<script>
+const term = new Terminal({cols:80, rows:24, scrollback:1000, theme:{background:"#101922"}});
+term.open(document.getElementById("console"));
+term.focus();
+const socket = new WebSocket("ws://127.0.0.1:PORT/SESSION");
+const received = [];
+const writes = [];
+const keys = [];
+let pending = 0;
+let result = null;
+
+/** Count the original transport messages before terminal processing. */
+function observe(event) {
+    received.push(event.data);
+}
+
+/** Count a complete terminal write even when the browser hides the page. */
+function painted() {
+    pending--;
+}
+
+/** Record the text supplied to the emulator and submit it for parsing. */
+function render(event) {
+    writes.push(event.data);
+    pending++;
+    term.write(event.data, painted);
+}
+
+/** Forward only the test terminal's input to the local fixture. */
+function send(data) {
+    keys.push(data);
+    socket.send(data);
+}
+
+/** Compute the digest of the combined UTF-8 output for comparison with the server. */
+async function digest(data) {
+    const bytes = new TextEncoder().encode(data.join(""));
+    const hash = await crypto.subtle.digest("SHA-256", bytes);
+    return Array.from(new Uint8Array(hash), hexByte).join("");
+}
+
+/** Return two hexadecimal digits for a digest byte. */
+function hexByte(value) {
+    return value.toString(16).padStart(2, "0");
+}
+
+/** Compare the render buffer and transport with the data available in the page. */
+async function report() {
+    const buffer = term.buffer.active;
+    const screen = document.querySelector(".xterm-rows").textContent;
+    result = {visibility:document.visibilityState, messages:received.length,
+              socket:await digest(received), terminal:await digest(writes),
+              keys:keys.join(""), lines:buffer.length, screenChars:screen.length,
+              screenFirst:screen.includes("ROW00000"), screenLast:screen.includes("END-OF-TEST"),
+              bufferFirst:buffer.getLine(0).translateToString(true),
+              bufferLast:buffer.getLine(buffer.length-1).translateToString(true)};
+}
+socket.addEventListener("message", observe);
+socket.addEventListener("message", render);
+term.onData(send);
+</script>

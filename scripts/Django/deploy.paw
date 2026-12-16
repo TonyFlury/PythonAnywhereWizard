@@ -1,0 +1,13 @@
+# Use the app profile with manage.py in the working directory.
+# Use a clean checkout of master and the app virtual environment.
+shell = Console("bash")
+shell.run("git pull --ff-only origin master")
+shell.run("python manage.py migrate --noinput")
+shell.run("python manage.py collectstatic --noinput")
+python = Console("python")
+python.run(
+"""import os
+print os.getcwd()
+""")
+
+reload()

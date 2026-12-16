@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Call a subscript</title>
+<style>
+body{font:17px/1.55 system-ui;color:#192f41;margin:2rem auto;max-width:64rem;padding:0 1rem}
+a,h2{color:#096b66}nav{display:grid;gap:.5rem}article{margin:3rem 0;border-top:2px solid #096b66}
+img{max-width:100%;height:auto}figure{margin:1rem 0}figcaption{font-style:italic}
+pre{overflow:auto;padding:1rem;background:#f2f5f8}td,th{border:1px solid #cbd6de;padding:.5rem}
+table{border-collapse:collapse;display:block;overflow:auto}code{overflow-wrap:anywhere}
+</style><body>
+<a href="WizardHelp.html">Full help</a> · <a href="#topics">Script topics</a><article><section id="ScriptCalls-call-a-subscript">
+<h2>Call a subscript</h2>
+<p>Save these two files in the same library folder. Run <span class="docutils literal">check.paw</span>.
+The main script waits for the subscript to finish before it continues.</p>
+<p><strong>check.paw</strong></p>
+<pre class="code python literal-block"><code>shell = Console(&quot;bash&quot;)
+shell.run(&quot;pwd&quot;)
+call(&quot;version.paw&quot;, console=shell, parameters={&quot;label&quot;: &quot;Before update&quot;})
+log(&quot;Version check complete&quot;)</code></pre>
+<p><strong>version.paw</strong></p>
+<pre class="code python literal-block"><code>label = input(&quot;Report label&quot;, name=&quot;label&quot;)
+shell = Console(&quot;bash&quot;)
+version = shell.run(&quot;python --version&quot;)
+log(f&quot;{label} uses {version}&quot;)</code></pre>
+<p>The subscript gets the value <span class="docutils literal">Before update</span> from the caller. The Wizard
+does not ask for it again. The two commands use the same Bash console.
+The audit trail shows the subscript under the main script.</p>
+<p>Use a quoted path relative to the calling file, for example
+<span class="docutils literal"><span class="pre">call(&quot;checks/version.paw&quot;)</span></span>. The Wizard checks the files before the run.
+A script cannot call itself directly or through another script.</p>
+<section id="ScriptCalls-select-a-console-for-one-call">
+<h3>Select a console for one call</h3>
+<p>By default, the subscript uses the console selections of the caller.
+To use a different Bash console for one call, replace <span class="docutils literal">12345</span> with its ID.</p>
+<pre class="code python literal-block"><code>other = Console(&quot;bash&quot;, id=12345)
+call(&quot;version.paw&quot;, console=other, parameters={&quot;label&quot;: &quot;Second console&quot;})</code></pre>
+<p>This selection applies to the subscript and its nested calls. It does
+not change the default console of the caller. Changes to the remote
+session, such as a new working directory, stay in that session.</p>
+<p>Each script has its own variables. Use a dictionary of string values
+for <span class="docutils literal">parameters</span>. A successful call returns <span class="docutils literal">None</span>. A failed call can
+raise <span class="docutils literal">WizardError</span>.</p>
+</section>
+</section>
+</article><nav><a href="ScriptControl.html">Previous — Use conditions and loops</a><a href="ScriptInputs.html">Next — Ask for input</a></nav><h2 id="topics">Script topics</h2><nav aria-label="Script topics"><a href="PythonScripts.html">Open a console and send commands</a><a href="ScriptResults.html">Use command output</a><a href="ScriptGlobals.html">Use global values</a><a href="ScriptControl.html">Use conditions and loops</a><a href="ScriptCalls.html">Call a subscript</a><a href="ScriptInputs.html">Ask for input</a><a href="ScriptCommands.html">Stop a script and use other commands</a><a href="ScriptReference.html">Script syntax reference</a></nav></body></html>

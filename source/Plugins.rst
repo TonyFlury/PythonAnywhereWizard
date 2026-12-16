@@ -35,6 +35,10 @@ arguments and types. Keep editor queries separate from execution.
 Route remote operations through the existing session and audit interfaces.
 Keep confirmation and audit checks in the host application.
 
+Each feature that adds UI elements must supply context-sensitive help
+for each element. Associate each element with a help topic when the
+feature creates it. Include help for disabled actions.
+
 First-release acceptance tests
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -50,6 +54,7 @@ test code and its registration data. Verify all four cases.
    column in the editor. Verify that no command reaches the server.
 #. Add a sidebar item and an app menu action that opens a dockable window.
    Restore the window by its identifier and verify its original target.
+   Check that F1 and **What's this?** open the correct help topics.
 
 Run the tests again without the test features. The built-in features
 must still work. The Wizard must reject the test keyword and method.

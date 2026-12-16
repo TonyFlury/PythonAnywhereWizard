@@ -1,8 +1,8 @@
 Scripting
 =========
 
-This proposal defines version 1 of the Wizard scripting language.
-The application does not yet include the engine.
+This page describes an earlier proposal. For the language that the
+Wizard runs, see :doc:`PythonScripts`.
 
 Example
 -------

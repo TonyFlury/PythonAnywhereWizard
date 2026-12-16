@@ -1,4 +1,6 @@
+from urllib.parse import quote
 import requests
+import re
 from abc import ABC, abstractmethod
 from typing import Generator
 
@@ -84,6 +86,108 @@ class PyAnyWhere(ServerBase):
     def _url(self, endpoint):
         """Return the HTTPS URL for the specified endpoint and user."""
         return f'https://{self.host}/api/v0/user/{self.username}/{endpoint}/'
+
+    def read_resource(self, endpoint):
+        """Read a JSON resource for the desktop. Raise a request or JSON error on failure."""
+        response = requests.get(self._url(endpoint), timeout=(4, 8), allow_redirects=False,
+                                headers={"Authorization": f"Token {self.token}"})
+        response.raise_for_status()
+        return response.json()
+
+    def create_console(self, fields):
+        """Create one console from remote start options. Return its record or raise a request error."""
+        response = requests.post(self._url("consoles"), headers={"Authorization": f"Token {self.token}"},
+                                 data=fields, timeout=(4, 8), allow_redirects=False)
+        response.raise_for_status()
+
+        # A redirect does not confirm that the server created a console.
+        if response.status_code not in (200, 201):
+            raise requests.RequestException("Unexpected creation response.")
+        return response.json()
+
+    def send_line(self, console_id, command):
+        """Send one line to a specific console. Raise a request error on failure."""
+        url = self._url(f"consoles/{int(console_id)}/send_input")
+        response = requests.post(url, headers={"Authorization": f"Token {self.token}"},
+                                 data={"input": command + "\n"}, timeout=(4, 8),
+                                 allow_redirects=False)
+        response.raise_for_status()
+
+        # A redirect cannot confirm that the console received the command.
+        if not 200 <= response.status_code < 300:
+            raise requests.RequestException("Unexpected console response.")
+
+    def terminate_console(self, identifier):
+        """Stop the console with the given ID. Raise a request error without server confirmation."""
+        url = self._url(f"consoles/{int(identifier)}")
+        response = requests.delete(url, headers={"Authorization": f"Token {self.token}"},
+                                   timeout=(4, 10), allow_redirects=False)
+        response.raise_for_status()
+
+        # A redirect or a queued operation does not confirm process termination.
+        if response.status_code not in (200, 204):
+            raise requests.RequestException("Unconfirmed console termination.", response=response)
+
+    def directory_tree(self, path):
+        """Return up to 1000 remote paths. Raise a request or format error on failure."""
+        response = requests.get(self._url("files/tree"), params={"path": path},
+                                headers={"Authorization": f"Token {self.token}"},
+                                timeout=(4, 15), allow_redirects=False)
+        response.raise_for_status()
+
+        # A redirect can point to a login page instead of a directory.
+        if response.status_code != 200:
+            raise requests.RequestException("Cannot read the directory.", response=response)
+        paths = response.json()
+
+        # Require path strings before using the list to build file requests.
+        if not isinstance(paths, list) or not all(isinstance(name, str) for name in paths):
+            raise ValueError("Invalid directory list.")
+        return paths
+
+    def file_chunks(self, path):
+        """Yield remote file bytes in blocks. Raise a request error for an incomplete response."""
+        url = self._url("files/path" + quote(path, safe="/")).removesuffix("/")
+        with requests.get(url, headers={"Authorization": f"Token {self.token}"}, stream=True,
+                          timeout=(4, 20), allow_redirects=False) as response:
+            response.raise_for_status()
+
+            # Only a complete file response can replace a local file.
+            if response.status_code != 200:
+                raise requests.RequestException("Cannot read the file.", response=response)
+            yield from response.iter_content(65536)
+
+    def upload_file(self, local, remote):
+        """Upload a local file to an absolute remote path. Reject an unconfirmed write."""
+
+        # Prevent path changes through relative components or URL delimiters.
+        if not remote.startswith("/") or ".." in remote.split("/") or remote.endswith("/"):
+            raise ValueError("Enter an absolute server file path.")
+        url = self._url("files/path" + quote(remote, safe="/")).removesuffix("/")
+        with local.open("rb") as stream:
+            response = requests.post(url, headers={"Authorization": f"Token {self.token}"},
+                                     files={"content": (local.name, stream)}, timeout=(4, 120),
+                                     allow_redirects=False)
+        response.raise_for_status()
+
+        # A new file and a replacement have different success codes.
+        if response.status_code not in (200, 201):
+            raise requests.RequestException("Unconfirmed file upload.")
+
+    def reload_app(self, domain):
+        """Reload one confirmed web app. Raise a request error on failure."""
+
+        # A single domain cannot include extra API path components.
+        if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9.-]*", domain):
+            raise ValueError("Select a web app domain.")
+        response = requests.post(self._url(f"webapps/{domain}/reload"),
+                                 headers={"Authorization": f"Token {self.token}"},
+                                 timeout=(4, 120), allow_redirects=False)
+        response.raise_for_status()
+
+        # An unexpected response cannot confirm the reload.
+        if response.status_code != 200:
+            raise requests.RequestException("Unconfirmed app reload.")
 
     def _get(self, endpoint):
         """Send a GET request with the user token and return the response.
